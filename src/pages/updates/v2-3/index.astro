@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+---
+
+<BaseLayout
+  title="Wreckbox v2.3 Update Changelog (v2.0 to v2.3)"
+  description="Full Wreckbox version history from v2.0 Mods and Map Editor through v2.3 New Collapse Physics, 50 Mt Nuclear Blast, 5 Bombs, and 2x Mobile FPS."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-8">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Release History</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Wreckbox v2.0 – v2.3 Update Changelog
+      </h1>
+      <p class="text-[#a9aaa6]">
+        A quick timeline of major Wreckbox features released by ItsLamba across recent builds.
+      </p>
+    </header>
+
+    <article class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7]">Wreckbox 2.3 (Latest)</h2>
+        <span class="font-mono-tech text-xs px-2 py-0.5 rounded bg-[#ffc21a] text-[#1c1600] font-bold">LIVE</span>
+      </div>
+      <ul class="space-y-2.5 text-sm text-[#a9aaa6] list-disc pl-5">
+        <li><strong class="text-[#f3f0e7]">Overhauled Collapse Physics:</strong> Brick fractures along mortar joints, wood splits along the grain, unsupported slabs sag and snap, falling sections break apart under sharp spin, and tilting towers crush lower floors.</li>
+        <li><strong class="text-[#f3f0e7]">New Nuclear Blast (up to 50 Mt):</strong> Darkening sky, fireball, mushroom cloud, condensation dome, blast wave bending supports and knocking down drones/helicopters, wind-driven fallout, and water waves.</li>
+        <li><strong class="text-[#f3f0e7]">Five Bomb Types:</strong> Cluster, Concrete-Piercing, Incendiary, Thermobaric, and Nuclear—each with a distinct casing.</li>
+        <li><strong class="text-[#f3f0e7]">Families &amp; Friends:</strong> Citizens live with relatives across nearby buildings, visit each other, and attempt rescues in emergencies (inspect via <em>Who is this</em>).</li>
+        <li><strong class="text-[#f3f0e7]">New Sky &amp; Maps Polish:</strong> Pixel clouds, sun and moon, map-specific horizons, and lit distant city windows at night.</li>
+        <li><strong class="text-[#f3f0e7]">Nearly 2x Faster on Phones:</strong> Major optimization when viewing megacities zoomed out.</li>
+        <li><strong class="text-[#f3f0e7]">More Languages &amp; Build Tools:</strong> Full Vietnamese and Chinese translations in Settings, pixel toolbar icons toggle, passthrough blocks in Build mode, and citizens using placed furniture.</li>
+      </ul>
+    </article>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.2 — Frontline, New Buildings &amp; Injuries</h2>
+      <p class="text-sm text-[#a9aaa6]">Added the beta Frontline combat map (with controllable soldiers, tanks, and APCs), new building layouts, and expanded citizen injury mechanics.</p>
+    </article>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.1 — Prison Ruins &amp; Updated Graphics</h2>
+      <p class="text-sm text-[#a9aaa6]">Introduced the Prison map with prison riot dynamics and refreshed visual effects.</p>
+    </article>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.0 — Mods (.wmod), Map Editor, Bandits &amp; Drones</h2>
+      <p class="text-sm text-[#a9aaa6]">Launched official <code class="text-[#ffc21a]">.wmod</code> modding (hot-toggleable without restarts), the interactive Map Editor with live red stress overlays, AI bandits, and aerial drones.</p>
+    </article>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

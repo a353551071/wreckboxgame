@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WreckboxStage from '../components/WreckboxStage.astro';
+import HouseAdBanner from '../components/HouseAdBanner.astro';
+
+const faqItems = [
+  {
+    q: 'Why does Wreckbox open in Russian and how do I switch it to English?',
+    a: 'The original developer ItsLamba is Russian-speaking, so some builds default to Russian depending on browser locale. Inside the game menu, open Settings (Настройки / gear icon) → Language → English. Wreckbox v2.3 also supports Chinese and Vietnamese.',
+  },
+  {
+    q: 'Is Wreckbox free to play in the browser?',
+    a: 'Yes. Wreckbox is 100% free in your browser via the official itch.io embed above, and is also available free on Windows PC and Android (Google Play).',
+  },
+  {
+    q: 'What are Wreckbox .wmod files and how do mods work?',
+    a: 'Introduced in v2.0, .wmod files let you add custom tools, weapons, disasters, maps, and physics tweaks inside the in-game Mods menu without restarting. You can create and share .wmod mods for free (selling mods or re-uploading the base game is prohibited by the creator).',
+  },
+  {
+    q: 'What is new in Wreckbox 2.3?',
+    a: 'Wreckbox 2.3 overhauls building collapse physics (brick cracks along seams, wood splits along grain, heavy towers crush lower floors), adds a reworked 50 Mt nuclear blast with shockwaves and fallout, introduces 5 specialized bomb types, adds families/friends relationships among citizens, and doubles mobile frame rates.',
+  },
+  {
+    q: 'What are the keyboard shortcuts in Wreckbox?',
+    a: 'Click inside the game canvas first, then press H to hide the HUD, T for slow motion, P to pause, R to generate a new city, F for fullscreen, and ~ for hidden secrets.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'Wreckbox',
+    description:
+      '2D physics-based demolition sandbox game by ItsLamba featuring real-time structural collapse, 50 Mt nuclear blasts, natural disasters, a map editor, and .wmod mod support.',
+    genre: ['Sandbox', 'Physics', 'Simulation'],
+    playMode: 'SinglePlayer',
+    applicationCategory: 'Game',
+    operatingSystem: 'Web Browser, Windows, Android',
+    softwareVersion: '2.3',
+    url: 'https://wreckboxgame.com/',
+    sameAs: ['https://itslamba.itch.io/wreckbox'],
+    author: {
+      '@type': 'Person',
+      name: 'ItsLamba',
+      url: 'https://itslamba.itch.io/wreckbox',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Play Wreckbox Online (v2.3) — 2D Physics Destruction Sandbox & Mods"
+  description="Play Wreckbox v2.3 free in your browser. Explore real-time structural collapse physics, 50 Mt nuclear bombs, hotkeys, English language guide, and free .wmod mods."
+  jsonLd={jsonLd}
+>
+  <WreckboxStage />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 space-y-12">
+    <!-- Quick Highlights Grid -->
+    <section aria-labelledby="sec-overview">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Sandbox Overview</span>
+          <h2 id="sec-overview" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[#f3f0e7]">
+            Why Wreckbox Hits Different
+          </h2>
+        </div>
+        <a href="/updates/v2-3/" class="text-sm font-mono-tech text-[#ffc21a] hover:underline">
+          Read full v2.3 changelog →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="panel-card rounded-md p-5 border-t-4 border-t-[#ffc21a]">
+          <h3 class="font-display text-lg font-bold uppercase text-[#f3f0e7] mb-2">
+            Real Structural Stress Physics
+          </h3>
+          <p class="text-sm text-[#a9aaa6] leading-relaxed">
+            No canned animations. Every floor slab carries real structural weight down to the foundation. Brick fractures along mortar seams, timber splinters along the grain, rebar stretches before snapping, and tilting towers crush lower stories under their own mass.
+          </p>
+        </article>
+
+        <article class="panel-card rounded-md p-5 border-t-4 border-t-[#ff4b3a]">
+          <h3 class="font-display text-lg font-bold uppercase text-[#f3f0e7] mb-2">
+            5 Bombs &amp; 50 Mt Nuclear Blasts
+          </h3>
+          <p class="text-sm text-[#a9aaa6] leading-relaxed">
+            Combine classic sledgehammers, wrecking balls, and winches with v2.3&apos;s five bomb classes—Cluster, Concrete-Piercing Bunker Buster, Incendiary, Thermobaric, and up to 50 Mt Nuclear strikes complete with shockwaves, firestorms, and water waves.
+          </p>
+        </article>
+
+        <article class="panel-card rounded-md p-5 border-t-4 border-t-[#4cc38a]">
+          <h3 class="font-display text-lg font-bold uppercase text-[#f3f0e7] mb-2">
+            Free .wmod Mods &amp; Map Editor
+          </h3>
+          <p class="text-sm text-[#a9aaa6] leading-relaxed">
+            Design cities with live red structural-overload overlays in the built-in Map Editor, or drop <code class="text-[#ffc21a]">.wmod</code> add-ons into the Mods menu to toggle new weapons, disasters, and AI-written rulesets without restarting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Arsenal & Maps Snapshot -->
+    <section aria-labelledby="sec-arsenal" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 panel-card rounded-md p-6">
+        <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Demolition Arsenal</span>
+        <h2 id="sec-arsenal" class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mt-1 mb-4">
+          Tools, Disasters &amp; 5 New Bomb Types
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+                <th class="py-2 pr-4">Category</th>
+                <th class="py-2 pr-4">Included in v2.3</th>
+                <th class="py-2">Best Physics Use Case</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Precision Tools</td>
+                <td class="py-2.5 pr-4">Sledgehammer, Wrecking Ball, Controlled Demolition, Winch, Lasers, Terrain Dig</td>
+                <td class="py-2.5">Cut support columns or undermine soil foundations for controlled inward implosions.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">5 Bomb Types</td>
+                <td class="py-2.5 pr-4">Cluster, Concrete-Piercing, Incendiary, Thermobaric, Nuclear (up to 50 Mt)</td>
+                <td class="py-2.5">Punch through roofs to foundations, flood floors with fire, or flatten entire skylines.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Disasters</td>
+                <td class="py-2.5 pr-4">Earthquake, Tornado, Tsunami, Volcano, Meteor Shower, Lightning, Black Hole</td>
+                <td class="py-2.5">Trigger chain-reaction collapses across coastal ports and dense downtown grids.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Special Scenarios</td>
+                <td class="py-2.5 pr-4">Zombie Apocalypse, Prison Riots, Frontline (Soldier / Tank / APC / Drones)</td>
+                <td class="py-2.5">Watch ragdoll citizens with family links flee, hide, or rescue relatives during chaos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4">
+          <a href="/guides/weapons-and-bombs/" class="text-sm font-mono-tech text-[#ffc21a] hover:underline">
+            Open full Weapons &amp; Disasters Guide →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 panel-card rounded-md p-6 flex flex-col justify-between">
+        <div>
+          <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Playable Maps &amp; Mods</span>
+          <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mt-1 mb-4">
+            Maps, Citizens &amp; .wmod Hub
+          </h2>
+          <ul class="space-y-3 text-sm text-[#a9aaa6]">
+            <li>
+              <strong class="text-[#f3f0e7]">8 Built-in Environments:</strong> City, Suburb, Megapolis, Industrial, Port, Nuclear Power Plant (NPP), Prison, and Frontline (beta combat map).
+            </li>
+            <li>
+              <strong class="text-[#f3f0e7]">Living Apartments (v2.3):</strong> Citizens live with families, visit relatives in nearby buildings, and try to rescue each other. Inspect links with <em>Who is this</em>.
+            </li>
+            <li>
+              <strong class="text-[#f3f0e7]">Hot-Swap .wmod Mods:</strong> Load custom weapons, alien invasions (like <em>Alien Apocalypse</em>), or physics overrides straight from the Mods menu.
+            </li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-3">
+          <a href="/mods/" class="px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110">
+            Explore Mods &amp; AI Builder
+          </a>
+          <a href="/guides/controls-and-english/" class="px-4 py-2 rounded border border-white/15 text-[#f3f0e7] font-display font-bold uppercase text-sm hover:border-[#ffc21a]">
+            English &amp; Hotkeys
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <HouseAdBanner />
+
+    <!-- FAQ -->
+    <section aria-labelledby="sec-faq" class="panel-card rounded-md p-6 sm:p-8">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Quick Answers</span>
+      <h2 id="sec-faq" class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mt-1 mb-6">
+        Wreckbox Frequently Asked Questions
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {faqItems.map((item) => (
+          <div class="border-l-2 border-[#ffc21a]/70 pl-4">
+            <h3 class="font-semibold text-[#f3f0e7] text-base mb-1.5">{item.q}</h3>
+            <p class="text-sm text-[#a9aaa6] leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

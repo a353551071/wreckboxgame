@@ -1,0 +1,162 @@
+---
+const EMBED_URL = 'https://itch.io/embed-upload/21633410?color=0c0e11';
+const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
+---
+
+<section aria-label="Play Wreckbox Online" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+  <div id="stage-shell" class="panel-deep rounded-md overflow-hidden shadow-2xl transition-all duration-200">
+    <div class="hazard-bar w-full" aria-hidden="true"></div>
+
+    <!-- Top Control Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 bg-[#101216]">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#4cc38a]" aria-hidden="true"></span>
+        <span class="font-display font-bold uppercase tracking-wider text-[#f3f0e7]">Wreckbox v2.3</span>
+        <span class="text-[#75777a] hidden sm:inline">|</span>
+        <span class="text-[#a9aaa6] hidden sm:inline">Official itch.io Web Build by <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] hover:underline">ItsLamba</a></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-theater"
+          type="button"
+          class="px-2.5 py-1 text-xs font-mono-tech rounded border border-white/15 bg-white/5 text-[#f3f0e7] hover:border-[#ffc21a] hover:text-[#ffc21a] cursor-pointer"
+        >
+          Theater Mode
+        </button>
+        <button
+          id="btn-fullscreen"
+          type="button"
+          class="px-2.5 py-1 text-xs font-mono-tech rounded bg-[#ffc21a] text-[#1c1600] font-bold hover:brightness-110 cursor-pointer"
+        >
+          Fullscreen [F]
+        </button>
+        <a
+          href={OFFICIAL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-2.5 py-1 text-xs font-mono-tech rounded border border-white/15 text-[#a9aaa6] hover:text-[#f3f0e7]"
+        >
+          itch.io ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Game Viewport (16:9 bounded so toolbar + controls stay visible above fold) -->
+    <div id="stage-viewport" class="relative w-full aspect-video min-h-[420px] max-h-[78vh] bg-[#0c0e11] flex items-center justify-center">
+      <!-- Click-to-Play Facade for fast LCP -->
+      <div id="stage-facade" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-[#0c0e11]">
+        <img
+          src="/images/wreckbox-cover.jpg"
+          alt="Wreckbox 2D Physics Destruction Sandbox"
+          class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="relative z-10 max-w-xl bg-[#101216]/90 border border-white/15 rounded-md p-6 sm:p-8 shadow-2xl">
+          <div class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a] mb-2">
+            2D Physics Destruction Sandbox · v2.3
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-[#f3f0e7] mb-3">
+            Play Wreckbox Online
+          </h1>
+          <p class="text-sm sm:text-base text-[#a9aaa6] mb-6 leading-relaxed">
+            Demolish skyscrapers with real-time structural stress physics, 50 Mt nuclear blasts, natural disasters, and custom <code class="text-[#ffc21a]">.wmod</code> mods—free in your browser.
+          </p>
+          <button
+            id="btn-launch-game"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase tracking-wider text-base sm:text-lg hover:brightness-110 active:scale-[0.99] transition cursor-pointer shadow-lg"
+          >
+            <span>▶ Launch Wreckbox Now</span>
+          </button>
+          <p class="mt-4 text-xs text-[#75777a]">
+            Loads official itch.io embed (8.4 MB). Opens in Russian? <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Switch to English in 3 clicks</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Iframe mount point -->
+      <div id="iframe-mount" class="hidden w-full h-full"></div>
+    </div>
+
+    <!-- Bottom Controls & Language Strip -->
+    <div class="px-4 py-2.5 border-t border-white/10 bg-[#171a1f] flex flex-wrap items-center justify-between gap-3 text-xs text-[#a9aaa6]">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-[#f3f0e7]">Hotkeys (click game first):</span>
+        <span><kbd class="kbd-chip">H</kbd> Hide UI</span>
+        <span><kbd class="kbd-chip">T</kbd> Slow-Mo</span>
+        <span><kbd class="kbd-chip">P</kbd> Pause</span>
+        <span><kbd class="kbd-chip">R</kbd> New City</span>
+        <span><kbd class="kbd-chip">F</kbd> Fullscreen</span>
+        <span><kbd class="kbd-chip">~</kbd> Secrets</span>
+      </div>
+      <div>
+        <a href="/guides/controls-and-english/" class="text-[#ffc21a] hover:underline font-medium">
+          Need English? Settings (⚙️) → Language → English →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ EMBED_URL }}>
+  (function () {
+    const btnLaunch = document.getElementById('btn-launch-game');
+    const facade = document.getElementById('stage-facade');
+    const mount = document.getElementById('iframe-mount');
+    const shell = document.getElementById('stage-shell');
+    const viewport = document.getElementById('stage-viewport');
+    const btnFs = document.getElementById('btn-fullscreen');
+    const btnTheater = document.getElementById('btn-theater');
+
+    let launched = false;
+
+    function launchGame() {
+      if (launched || !mount || !facade) return;
+      launched = true;
+      const iframe = document.createElement('iframe');
+      iframe.id = 'wreckbox-frame';
+      iframe.src = EMBED_URL;
+      iframe.title = 'Wreckbox - 2D Physics Destruction Sandbox Game';
+      iframe.className = 'w-full h-full border-0';
+      iframe.setAttribute('allow', 'autoplay; fullscreen *; gamepad; cross-origin-isolated; web-share');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.setAttribute('webkitallowfullscreen', 'true');
+      iframe.setAttribute('mozallowfullscreen', 'true');
+      iframe.setAttribute('scrolling', 'no');
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      mount.appendChild(iframe);
+      facade.classList.add('hidden');
+      mount.classList.remove('hidden');
+      setTimeout(() => {
+        try { iframe.focus(); } catch (_) {}
+      }, 300);
+    }
+
+    if (btnLaunch) btnLaunch.addEventListener('click', launchGame);
+
+    if (btnTheater && viewport && shell) {
+      btnTheater.addEventListener('click', () => {
+        const expanded = viewport.classList.toggle('max-h-[90vh]');
+        viewport.classList.toggle('max-h-[78vh]', !expanded);
+        shell.parentElement?.classList.toggle('max-w-none', expanded);
+        shell.parentElement?.classList.toggle('max-w-7xl', !expanded);
+        btnTheater.textContent = expanded ? 'Exit Theater' : 'Theater Mode';
+      });
+    }
+
+    if (btnFs && viewport) {
+      btnFs.addEventListener('click', () => {
+        if (!launched) launchGame();
+        const el = viewport;
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (el.requestFullscreen) {
+          el.requestFullscreen().catch(() => {});
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+        }
+      });
+    }
+  })();
+</script>

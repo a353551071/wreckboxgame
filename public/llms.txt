@@ -1,0 +1,18 @@
+# WreckboxGame.com — Unofficial Wreckbox Sandbox & Mods Hub
+
+> Wreckbox is a 2D physics-based demolition sandbox created by indie developer ItsLamba (official page: https://itslamba.itch.io/wreckbox). WreckboxGame.com lets players launch the official browser embed online and explore guides for v2.3 bombs, hotkeys, English language switching, and free .wmod mods.
+
+## Core Pages
+- Play Wreckbox Online & Quick Guide: https://wreckboxgame.com/
+- Wreckbox Mods Hub & AI .wmod Prompt Builder: https://wreckboxgame.com/mods/
+- Controls, Hotkeys (H/T/P/R/F/~) & English Language Guide: https://wreckboxgame.com/guides/controls-and-english/
+- Demolition Tools, 5 Bombs (50 Mt Nuclear) & Disasters: https://wreckboxgame.com/guides/weapons-and-bombs/
+- Wreckbox v2.0–v2.3 Update Changelog: https://wreckboxgame.com/updates/v2-3/
+- About & Official Attribution: https://wreckboxgame.com/about/
+
+## Key Facts
+- Official Developer: ItsLamba (https://itslamba.itch.io/wreckbox)
+- Current Version Covered: v2.3 (New Collapse Physics, 50 Mt Nuclear Blast, 5 Bomb Types, Families & Friends, 2x Mobile FPS)
+- Mod Format: .wmod files (free to create and share; selling mods or re-uploading the base game is prohibited by the developer)
+- Notable Community Mod: Alien Apocalypse by Celron the Great (https://celronthegreat.itch.io/alien-apocalypse)
+- Switching to English: Open Settings inside the game -> Language -> English (supports English, Russian, Chinese, Vietnamese)

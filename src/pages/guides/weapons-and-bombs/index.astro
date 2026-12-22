@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+---
+
+<BaseLayout
+  title="Wreckbox Bombs, Weapons & Disasters Guide (v2.3)"
+  description="Complete breakdown of Wreckbox demolition tools, all 5 bomb types including 50 Mt nuclear blasts, natural disasters, and combat/sandbox maps."
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Arsenal &amp; Physics Reference</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Wreckbox Weapons, 5 Bomb Types &amp; Disasters
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Every weapon in Wreckbox interacts with real-time structural load, material strength, fire spread, and wind direction. Here is how each tool, bomb, and disaster behaves as of v2.3.
+      </p>
+    </header>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ff4b3a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        The 5 Bomb Classes (v2.3)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#a9aaa6]">
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">1. Nuclear Bomb (up to 50 Mt)</h3>
+          <p>Darkens the sky with an intense flash that burns blast shadows onto walls, launches a mushroom cloud and condensation dome, bends steel supports, knocks down drones/helicopters, pushes radioactive fallout downwind, and triggers waves near water.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">2. Concrete-Piercing (Bunker Buster)</h3>
+          <p>Punches straight through upper stories and explodes beneath the foundation—ideal for collapsing heavily reinforced megapolis towers from underneath.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">3. Cluster Bomb</h3>
+          <p>Blankets an entire street block with dozens of smaller sub-munitions, shredding glass, exterior facades, and vehicles across a wide radius.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">4. Incendiary Bomb</h3>
+          <p>Spreads sustained fire across interior floors, driving ragdoll citizens to flee or jump while weakening timber and internal structures.</p>
+        </div>
+        <div class="panel-deep p-4 rounded md:col-span-2">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">5. Thermobaric (Fuel-Air) Bomb</h3>
+          <p>Detonates with overpressure designed to blow out entire rooms from the inside out—watch load-bearing walls bulge and fail while upper slabs drop cleanly onto lower floors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Precision Demolition Tools &amp; Terrain Carving
+      </h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#a9aaa6]">
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Sledgehammer &amp; Wrecking Ball:</strong> Manual impact force to crack brick seams and knock out corner supports.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Controlled Demolition:</strong> Plant timed charges while paused (<kbd class="kbd-chip">P</kbd>) so tall towers implode neatly inward.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Winch &amp; Lasers:</strong> Pull leaning sections sideways or slice steel beams with surgical heat.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Terrain Undercutting:</strong> Excavate ground beneath foundations and watch whole apartment blocks sink and tilt.</li>
+      </ul>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Natural Disasters &amp; Maps
+      </h2>
+      <p class="text-sm text-[#a9aaa6] leading-relaxed mb-4">
+        Test your cities against <strong class="text-[#f3f0e7]">Earthquakes, Tornadoes, Tsunamis, Volcanic Eruptions, Meteor Showers, Lightning, and Black Holes</strong>—or drop into special scenarios like <strong class="text-[#f3f0e7]">Zombie Apocalypse</strong>, <strong class="text-[#f3f0e7]">Prison Riots</strong>, and the beta <strong class="text-[#f3f0e7]">Frontline</strong> map (where you can take direct control of a soldier, tank, or APC).
+      </p>
+      <a href="/" class="inline-block px-5 py-2.5 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110">
+        Test Weapons in Browser Now →
+      </a>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

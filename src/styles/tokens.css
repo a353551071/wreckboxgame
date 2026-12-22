@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0c0e11;
+  --surface: #171a1f;
+  --surface-deep: #101216;
+  --ink: #f3f0e7;
+  --ink-dim: #a9aaa6;
+  --ink-faint: #75777a;
+  --line: rgba(255, 255, 255, 0.10);
+  --accent: #ffc21a;
+  --accent-ink: #1c1600;
+  --stripe: #17140b;
+  --danger: #ff4b3a;
+  --ok: #4cc38a;
+  --hazard: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 9px,
+    var(--stripe) 9px 18px
+  );
+  --font-display: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.hazard-bar {
+  height: 6px;
+  background: var(--hazard);
+}
+
+.panel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.panel-deep {
+  background-color: var(--surface-deep);
+  border: 1px solid var(--line);
+}
+
+.kbd-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background-color: var(--accent);
+  border-radius: 3px;
+}
