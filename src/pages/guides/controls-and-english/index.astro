@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/guides/controls-and-english/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/guides/controls-and-english/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+];
 ---
 
 <BaseLayout
   title="Wreckbox English Language Guide & Keyboard Controls (v2.3)"
   description="How to switch Wreckbox from Russian to English in 3 clicks, plus all keyboard shortcuts (H, T, P, R, F, ~) and mobile/recording tips."
+  lang="en"
+  hreflangs={hreflangs}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
     <header class="border-b border-white/10 pb-6">

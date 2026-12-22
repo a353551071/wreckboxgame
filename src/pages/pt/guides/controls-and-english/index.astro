@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/guides/controls-and-english/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/guides/controls-and-english/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+];
+---
+
+<BaseLayout
+  title="Controles do Wreckbox e Como Mudar o Idioma para Inglês (v2.3)"
+  description="Como mudar o Wreckbox de russo ou chinês para inglês em 3 cliques, todos os atalhos de teclado (H, T, P, R, F, ~) e dicas para celular."
+  lang="pt"
+  canonical="https://wreckboxgame.com/pt/guides/controls-and-english/"
+  hreflangs={hreflangs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Controles e Idioma</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Como Mudar o Wreckbox para Inglês e Atalhos
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        O Wreckbox foi criado pelo desenvolvedor indie ItsLamba e detecta o idioma do navegador automaticamente (com suporte a inglês, russo, chinês e vietnamita). Se o jogo abrir em russo (<code class="text-[#ffc21a]">Настройки</code>) ou chinês, você troca tudo para inglês em segundos.
+      </p>
+    </header>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Mudar Wreckbox para Inglês em 3 Cliques
+      </h2>
+      <ol class="space-y-3 text-sm text-[#a9aaa6] list-decimal pl-5">
+        <li>
+          Inicie o jogo e clique em <strong class="text-[#f3f0e7]">Configurações</strong> no canto (ícone de engrenagem ⚙️ / <code class="text-[#ffc21a]">Настройки</code> / <code class="text-[#ffc21a]">设置</code>).
+        </li>
+        <li>
+          Encontre o seletor de <strong class="text-[#f3f0e7]">Language</strong> (<code class="text-[#ffc21a]">Язык</code> / <code class="text-[#ffc21a]">语言</code>).
+        </li>
+        <li>
+          Escolha <strong class="text-[#f3f0e7]">English</strong> para deixar toda a interface, armas e bombas em inglês.
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Atalhos Oficiais de Teclado
+      </h2>
+      <p class="text-sm text-[#a9aaa6] mb-4">
+        Jogando no navegador, <strong>clique uma vez dentro da tela do jogo</strong> para enviar o foco do teclado para o sandbox.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Tecla</th>
+              <th class="py-2 pr-4">Ação</th>
+              <th class="py-2">Dica para Clipes e Gameplay</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">H</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Ocultar / Exibir Interface</td>
+              <td class="py-2.5">Deixa a tela limpa para gravar Shorts no YouTube e vídeos no TikTok.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">T</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Câmera Lenta (Slow-Mo)</td>
+              <td class="py-2.5">Observe vigas e paredes cedendo quadro a quadro durante explosões.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">P</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Pausar Física</td>
+              <td class="py-2.5">Posicione várias cargas de demolição simultâneas antes de despausar.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">R</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Gerar Nova Cidade</td>
+              <td class="py-2.5">Recria a cidade na hora depois de detonar uma bomba nuclear de 50 Mt.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">F</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Tela Cheia</td>
+              <td class="py-2.5">Ou use o botão amarelo Tela Cheia na barra acima do jogo.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">~</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Segredos</td>
+              <td class="py-2.5">Atalho oficial de segredos revelado por ItsLamba.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-3">
+        Modo Gravação e Celular (v2.3)
+      </h2>
+      <ul class="space-y-2.5 text-sm text-[#a9aaa6] list-disc pl-5">
+        <li>
+          <strong class="text-[#f3f0e7]">Áudio para Vídeos e Lives:</strong> Sliders independentes de explosões, ambiente e alertas, além do <em>Modo Gravação</em> para explosões nucleares não estourarem seu áudio.
+        </li>
+        <li>
+          <strong class="text-[#f3f0e7]">Dica Mobile:</strong> A versão 2.3 quase dobrou o FPS ao observar megacidades no zoom aberto pelo celular. Gire para paisagem e toque em <strong>Tela Cheia</strong>.
+        </li>
+      </ul>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

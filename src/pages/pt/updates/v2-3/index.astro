@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/updates/v2-3/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/updates/v2-3/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/updates/v2-3/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/updates/v2-3/' },
+];
+---
+
+<BaseLayout
+  title="Novidades do Wreckbox v2.3 — Changelog v2.0 a v2.3"
+  description="Histórico completo de atualizações do Wreckbox: dos Mods e Editor de Mapas na v2.0 até nova física de colapso, bomba nuclear 50 Mt e 2x FPS no celular na v2.3."
+  lang="pt"
+  canonical="https://wreckboxgame.com/pt/updates/v2-3/"
+  hreflangs={hreflangs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-8">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Histórico de Versões</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Atualizações Wreckbox v2.0 – v2.3
+      </h1>
+      <p class="text-[#a9aaa6]">
+        Resumo das principais novidades lançadas por ItsLamba nas versões recentes do Wreckbox.
+      </p>
+    </header>
+
+    <article class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7]">Wreckbox 2.3 (Atual)</h2>
+        <span class="font-mono-tech text-xs px-2 py-0.5 rounded bg-[#ffc21a] text-[#1c1600] font-bold">NO AR</span>
+      </div>
+      <ul class="space-y-2.5 text-sm text-[#a9aaa6] list-disc pl-5">
+        <li><strong class="text-[#f3f0e7]">Física de Colapso Reformulada:</strong> Tijolos racham pelas juntas, madeira parte no sentido das fibras, lajes sem apoio cedem, partes girando se quebram no ar e torres inclinadas esmagam os andares inferiores.</li>
+        <li><strong class="text-[#f3f0e7]">Nova Explosão Nuclear (até 50 Mt):</strong> Céu escurecido, bola de fogo, cogumelo nuclear, onda de choque entortando vigas e derrubando helicópteros/drones, radiação levada pelo vento e ondas na água.</li>
+        <li><strong class="text-[#f3f0e7]">5 Tipos de Bombas:</strong> Cluster, Perfuradora de Concreto, Incendiária, Termobárica e Nuclear — cada uma com modelo próprio.</li>
+        <li><strong class="text-[#f3f0e7]">Famílias e Amigos:</strong> Cidadãos moram com parentes, visitam conhecidos em prédios vizinhos e tentam resgates em emergências.</li>
+        <li><strong class="text-[#f3f0e7]">Céu e Mapas Polidos:</strong> Nuvens em pixel art, sol e lua, horizontes próprios por mapa e janelas acesas à noite.</li>
+        <li><strong class="text-[#f3f0e7]">Quase 2x mais FPS no Celular:</strong> Grande otimização ao visualizar megacidades com zoom aberto no telefone.</li>
+        <li><strong class="text-[#f3f0e7]">Mais Idiomas e Ferramentas:</strong> Traduções completas em vietnamita e chinês nas Configurações, opção de ícones pixelados, blocos passantes e cidadãos usando móveis.</li>
+      </ul>
+    </article>
+
+    <div class="grid md:grid-cols-2 gap-4 mt-6">
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/helicopter-raid.jpg"
+          alt="Helicóptero militar descendo soldados sobre prédio de apartamentos no Wreckbox"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          Helicóptero militar desembarcando soldados sobre prédio mobiliado com bunker subterrâneo.
+        </figcaption>
+      </figure>
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/tank-structural-damage.jpg"
+          alt="Tanques destruindo os andares inferiores de um edifício no Wreckbox"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          Colapso estrutural por carga real: tanques destroem a base e o topo fica suspenso antes de desabar.
+        </figcaption>
+      </figure>
+    </div>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.2 — Frontline, Novos Prédios e Ferimentos</h2>
+      <p class="text-sm text-[#a9aaa6]">Adicionou o mapa de combate Frontline (beta) com soldados, tanques e blindados controláveis, novos prédios e mecânica ampliada de ferimentos.</p>
+    </article>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.1 — Ruínas da Prisão e Gráficos Atualizados</h2>
+      <p class="text-sm text-[#a9aaa6]">Introduziu o mapa da Prisão com motins e melhorias visuais gerais.</p>
+    </article>
+
+    <article class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-2">Wreckbox 2.0 — Mods (.wmod), Editor de Mapas, Bandidos e Drones</h2>
+      <p class="text-sm text-[#a9aaa6]">Lançou o suporte oficial a mods <code class="text-[#ffc21a]">.wmod</code> sem reiniciar, Editor de Mapas com mapa de estresse em vermelho, bandidos com IA e drones aéreos.</p>
+    </article>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

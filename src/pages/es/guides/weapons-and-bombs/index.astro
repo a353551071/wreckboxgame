@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/guides/weapons-and-bombs/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/guides/weapons-and-bombs/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/guides/weapons-and-bombs/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/guides/weapons-and-bombs/' },
+];
+---
+
+<BaseLayout
+  title="Guía de Bombas, Armas y Desastres en Wreckbox (v2.3)"
+  description="Detalle completo de las 5 bombas de Wreckbox (incluida la bomba nuclear de 50 Mt), herramientas de demolición, desastres naturales y mapas."
+  lang="es"
+  canonical="https://wreckboxgame.com/es/guides/weapons-and-bombs/"
+  hreflangs={hreflangs}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Arsenal y Física</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Armas, las 5 Bombas y Desastres de Wreckbox
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Cada arma interactúa con cargas estructurales reales, resistencia de materiales, propagación del fuego y dirección del viento en v2.3.
+      </p>
+    </header>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ff4b3a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Las 5 Clases de Bombas (v2.3)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#a9aaa6]">
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">1. Bomba Nuclear (hasta 50 Mt)</h3>
+          <p>Oscurece el cielo con destello intenso, forma nube de hongo y domo de condensación, dobla acero, derriba helicópteros y drones, empuja lluvia radiactiva con el viento y genera olas sobre el agua.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">2. Perforadora de Hormigón (Bunker Buster)</h3>
+          <p>Atraviesa varios pisos superiores y detona bajo los cimientos, ideal para derrumbar rascacielos reforzados desde la base.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">3. Bomba de Racimo (Cluster)</h3>
+          <p>Cubre una manzana entera con decenas de submuniciones que destruyen fachadas, vidrios y vehículos en gran radio.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">4. Bomba Incendiaria</h3>
+          <p>Extiende incendios continuos por las plantas interiores, obligando a los ciudadanos a huir mientras debilita vigas de madera.</p>
+        </div>
+        <div class="panel-deep p-4 rounded md:col-span-2">
+          <h3 class="text-[#f3f0e7] font-bold mb-1">5. Bomba Termobárica</h3>
+          <p>Detona por sobrepresión interna para reventar habitaciones desde dentro hacia afuera y quebrar muros de carga.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/nuke-skyscraper.jpg"
+          alt="Explosión nuclear de 50 Mt junto a un rascacielos en Wreckbox"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          Detonación nuclear de 50 Mt generando bola de fuego, onda expansiva y falla estructural en un rascacielos.
+        </figcaption>
+      </figure>
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/port-tsunami.jpg"
+          alt="Tsunami golpeando el mapa del puerto y barco carguero en Wreckbox"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          Desastre natural de tsunami barriendo el mapa del Puerto con grúas y contenedores.
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Herramientas de Demolición y Terreno
+      </h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#a9aaa6]">
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Mazo y Bola de Demolición:</strong> Impacto directo para quebrar uniones de ladrillo y pilares de esquina.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Demolición Controlada:</strong> Coloca cargas con el juego en pausa (<kbd class="kbd-chip">P</kbd>) para implosionar torres hacia adentro.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Cabrestante y Láseres:</strong> Tira de estructuras inclinadas o corta vigas de acero con precisión.</li>
+        <li class="panel-deep p-3.5 rounded"><strong class="text-[#f3f0e7]">Excavación del Suelo:</strong> Socava el terreno bajo los cimientos y mira cómo se hunden edificios enteros.</li>
+      </ul>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Desastres Naturales y Mapas
+      </h2>
+      <p class="text-sm text-[#a9aaa6] leading-relaxed mb-4">
+        Pon a prueba tus ciudades contra <strong class="text-[#f3f0e7]">Terremotos, Tornados, Tsunamis, Erupciones Volcánicas, Lluvias de Meteoritos, Rayos y Agujeros Negros</strong>, o juega escenarios como <strong class="text-[#f3f0e7]">Apocalipsis Zombie</strong>, <strong class="text-[#f3f0e7]">Motín en Prisión</strong> y el mapa beta <strong class="text-[#f3f0e7]">Frontline</strong> controlando soldados, tanques o blindados.
+      </p>
+      <a href="/es/" class="inline-block px-5 py-2.5 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110">
+        Probar Armas en el Navegador →
+      </a>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

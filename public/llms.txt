@@ -6,10 +6,10 @@
 - Play Wreckbox Online & Quick Guide: https://wreckboxgame.com/
 - Play Wreckbox en Español (ES): https://wreckboxgame.com/es/
 - Jogar Wreckbox em Português (PT-BR): https://wreckboxgame.com/pt/
-- Wreckbox Mods Hub & AI .wmod Prompt Builder: https://wreckboxgame.com/mods/
-- Controls, Hotkeys (H/T/P/R/F/~) & English Language Guide: https://wreckboxgame.com/guides/controls-and-english/
-- Demolition Tools, 5 Bombs (50 Mt Nuclear) & Disasters: https://wreckboxgame.com/guides/weapons-and-bombs/
-- Wreckbox v2.0–v2.3 Update Changelog: https://wreckboxgame.com/updates/v2-3/
+- Wreckbox Mods Hub & AI .wmod Prompt Builder: https://wreckboxgame.com/mods/ (ES: /es/mods/, PT: /pt/mods/)
+- Controls, Hotkeys (H/T/P/R/F/~) & English Language Guide: https://wreckboxgame.com/guides/controls-and-english/ (ES: /es/guides/controls-and-english/, PT: /pt/guides/controls-and-english/)
+- Demolition Tools, 5 Bombs (50 Mt Nuclear) & Disasters: https://wreckboxgame.com/guides/weapons-and-bombs/ (ES: /es/guides/weapons-and-bombs/, PT: /pt/guides/weapons-and-bombs/)
+- Wreckbox v2.0–v2.3 Update Changelog: https://wreckboxgame.com/updates/v2-3/ (ES: /es/updates/v2-3/, PT: /pt/updates/v2-3/)
 - About & Official Attribution: https://wreckboxgame.com/about/
 
 ## Key Facts

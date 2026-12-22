@@ -26,21 +26,118 @@ const {
   jsonLd,
 } = Astro.props;
 
-const navLinks = [
-  { href: '/', label: 'Play Now' },
-  { href: '/mods/', label: 'Mods (.wmod)' },
-  { href: '/guides/controls-and-english/', label: 'Controls & English' },
-  { href: '/guides/weapons-and-bombs/', label: 'Bombs & Disasters' },
-  { href: '/updates/v2-3/', label: 'v2.3 Updates' },
+const rawPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const basePath = rawPath.replace(/^\/(es|pt)(?=\/)/, '') || '/';
+
+const localizedRoots = new Set([
+  '/',
+  '/mods/',
+  '/guides/controls-and-english/',
+  '/guides/weapons-and-bombs/',
+  '/updates/v2-3/',
+]);
+
+const isSharedPage = !localizedRoots.has(basePath);
+
+function localePath(targetLang: 'en' | 'es' | 'pt', path: string) {
+  const clean = localizedRoots.has(path) ? path : '/';
+  if (targetLang === 'en') return clean;
+  return clean === '/' ? `/${targetLang}/` : `/${targetLang}${clean}`;
+}
+
+const uiCopy = {
+  en: {
+    nav: [
+      { key: 'play', href: '/', label: 'Play Now' },
+      { key: 'mods', href: '/mods/', label: 'Mods (.wmod)' },
+      { key: 'controls', href: '/guides/controls-and-english/', label: 'Controls & English' },
+      { key: 'bombs', href: '/guides/weapons-and-bombs/', label: 'Bombs & Disasters' },
+      { key: 'updates', href: '/updates/v2-3/', label: 'v2.3 Updates' },
+    ],
+    footerDesc: 'Unofficial fan hub, browser play launcher, and .wmod guide for the 2D physics demolition sandbox Wreckbox.',
+    footerBy: 'Original game created by',
+    footerRegions: 'Regions',
+    footerGuidesTitle: 'Guides & Mods',
+    footerGuides: [
+      { href: '/', label: 'Play Wreckbox Online' },
+      { href: '/mods/', label: 'Wreckbox Mods (.wmod) & AI Builder' },
+      { href: '/guides/controls-and-english/', label: 'Switch to English & Hotkeys' },
+      { href: '/guides/weapons-and-bombs/', label: '5 Bombs & Disasters Reference' },
+      { href: '/updates/v2-3/', label: 'v2.0 – v2.3 Changelog' },
+    ],
+    footerLegalTitle: 'Site & Compliance',
+    footerLegal: [
+      { href: '/about/', label: 'About & Attribution' },
+      { href: '/privacy-policy/', label: 'Privacy Policy' },
+      { href: '/terms/', label: 'Terms of Use' },
+      { href: '/dmca/', label: 'DMCA & Creator Rights' },
+    ],
+    disclaimer: 'Not affiliated with or endorsed by ItsLamba. Official game hosted via itch.io embed.',
+  },
+  es: {
+    nav: [
+      { key: 'play', href: '/es/', label: 'Jugar' },
+      { key: 'mods', href: '/es/mods/', label: 'Mods (.wmod)' },
+      { key: 'controls', href: '/es/guides/controls-and-english/', label: 'Controles e Idioma' },
+      { key: 'bombs', href: '/es/guides/weapons-and-bombs/', label: 'Bombas y Desastres' },
+      { key: 'updates', href: '/es/updates/v2-3/', label: 'Novedades v2.3' },
+    ],
+    footerDesc: 'Portal no oficial en español, lanzador web y guía de mods .wmod para el sandbox de destrucción 2D Wreckbox.',
+    footerBy: 'Juego original creado por',
+    footerRegions: 'Idiomas',
+    footerGuidesTitle: 'Guías y Mods',
+    footerGuides: [
+      { href: '/es/', label: 'Jugar Wreckbox Online' },
+      { href: '/es/mods/', label: 'Mods .wmod y Creador con IA' },
+      { href: '/es/guides/controls-and-english/', label: 'Cambiar Idioma y Atajos' },
+      { href: '/es/guides/weapons-and-bombs/', label: '5 Bombas y Desastres' },
+      { href: '/es/updates/v2-3/', label: 'Cambios v2.0 – v2.3' },
+    ],
+    footerLegalTitle: 'Sitio y Legal',
+    footerLegal: [
+      { href: '/about/', label: 'Acerca y Atribución' },
+      { href: '/privacy-policy/', label: 'Política de Privacidad' },
+      { href: '/terms/', label: 'Términos de Uso' },
+      { href: '/dmca/', label: 'DMCA y Derechos' },
+    ],
+    disclaimer: 'Sitio no oficial ni afiliado a ItsLamba. El juego oficial se carga mediante el embed de itch.io.',
+  },
+  pt: {
+    nav: [
+      { key: 'play', href: '/pt/', label: 'Jogar' },
+      { key: 'mods', href: '/pt/mods/', label: 'Mods (.wmod)' },
+      { key: 'controls', href: '/pt/guides/controls-and-english/', label: 'Controles e Idioma' },
+      { key: 'bombs', href: '/pt/guides/weapons-and-bombs/', label: 'Armas e Bombas' },
+      { key: 'updates', href: '/pt/updates/v2-3/', label: 'Novidades v2.3' },
+    ],
+    footerDesc: 'Portal não oficial em português, lançador online e guia de mods .wmod para o sandbox 2D Wreckbox.',
+    footerBy: 'Jogo original criado por',
+    footerRegions: 'Idiomas',
+    footerGuidesTitle: 'Guias e Mods',
+    footerGuides: [
+      { href: '/pt/', label: 'Jogar Wreckbox Online' },
+      { href: '/pt/mods/', label: 'Mods .wmod e Criador com IA' },
+      { href: '/pt/guides/controls-and-english/', label: 'Mudar Idioma e Atalhos' },
+      { href: '/pt/guides/weapons-and-bombs/', label: '5 Bombas e Desastres' },
+      { href: '/pt/updates/v2-3/', label: 'Changelog v2.0 – v2.3' },
+    ],
+    footerLegalTitle: 'Site e Legal',
+    footerLegal: [
+      { href: '/about/', label: 'Sobre e Atribuição' },
+      { href: '/privacy-policy/', label: 'Política de Privacidade' },
+      { href: '/terms/', label: 'Termos de Uso' },
+      { href: '/dmca/', label: 'DMCA e Direitos' },
+    ],
+    disclaimer: 'Site não oficial e sem vínculo com ItsLamba. Jogo oficial carregado via embed do itch.io.',
+  },
+}[lang];
+
+const locales: { code: 'en' | 'es' | 'pt'; href: string; label: string }[] = [
+  { code: 'en', href: localePath('en', basePath), label: 'EN' },
+  { code: 'es', href: localePath('es', basePath), label: 'ES' },
+  { code: 'pt', href: localePath('pt', basePath), label: 'PT' },
 ];
 
-const locales = [
-  { code: 'en', href: '/', label: 'EN' },
-  { code: 'es', href: '/es/', label: 'ES' },
-  { code: 'pt', href: '/pt/', label: 'PT' },
-];
-
-const currentPath = Astro.url.pathname;
 const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
@@ -75,18 +172,42 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <div class="hazard-bar w-full" aria-hidden="true"></div>
     <header class="border-b border-white/10 bg-[#101216]/95 sticky top-0 z-30 backdrop-blur">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        <a href={lang === 'es' ? '/es/' : lang === 'pt' ? '/pt/' : '/'} class="flex items-center gap-2.5 text-[#f3f0e7] hover:text-[#ffc21a] transition-colors shrink-0">
-          <span class="inline-block w-3 h-3 bg-[#ffc21a] rounded-xs" aria-hidden="true"></span>
+        <a
+          id="brand-home-link"
+          href={localePath(lang, '/')}
+          class="flex items-center gap-2.5 text-[#f3f0e7] hover:text-[#ffc21a] transition-colors shrink-0 group"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            fill="none"
+            class="shrink-0 rounded-md transition-transform duration-150 group-hover:scale-105"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="12" fill="#171a1f" stroke="#2c313c" stroke-width="2" />
+            <path d="M12 22h22l-5 12 6 8-7 12H12V22z" fill="#ffc21a" />
+            <path d="M40 20h12v34H34l6-11-6-9 6-14z" fill="#d99b08" />
+            <rect x="17" y="28" width="6" height="6" rx="1" fill="#101216" />
+            <rect x="17" y="40" width="8" height="6" rx="1" fill="#101216" />
+            <rect x="42" y="26" width="5" height="6" rx="1" fill="#101216" />
+            <rect x="41" y="38" width="6" height="6" rx="1" fill="#101216" />
+            <path d="M35 10l-4 9 6 4-5 10 6 3-4 10" stroke="#ff4b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="26" y="8" width="6" height="6" rx="1" transform="rotate(-18 26 8)" fill="#ffc21a" />
+            <rect x="43" y="9" width="5" height="5" rx="1" transform="rotate(20 43 9)" fill="#ff4b3a" />
+            <circle cx="33" cy="21" r="3" fill="#f3f0e7" />
+          </svg>
           <span class="font-display font-bold tracking-wider uppercase text-lg">Wreckbox</span>
           <span class="hidden sm:inline-block font-mono-tech text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-[#ffc21a]">v2.3</span>
         </a>
         <div class="flex items-center gap-2 sm:gap-4 min-w-0">
           <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto text-sm" aria-label="Primary Navigation">
-            {navLinks.map((item) => {
-              const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+            {uiCopy.nav.map((item) => {
+              const active = rawPath === item.href;
               return (
                 <a
                   href={item.href}
+                  data-nav-key={item.key}
                   class:list={[
                     'px-2.5 py-1.5 rounded whitespace-nowrap font-medium transition-colors',
                     active
@@ -103,6 +224,7 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
             {locales.map((loc) => (
               <a
                 href={loc.href}
+                data-locale-choice={loc.code}
                 class:list={[
                   'px-2 py-1 transition-colors',
                   lang === loc.code
@@ -127,36 +249,107 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         <div>
           <p class="font-display uppercase tracking-wider text-[#f3f0e7] font-bold mb-2">WreckboxGame.com</p>
           <p class="leading-relaxed">
-            Unofficial fan hub, browser play launcher, and <code class="text-[#ffc21a]">.wmod</code> guide for the 2D physics demolition sandbox <strong>Wreckbox</strong>.
-            Original game created by <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline hover:opacity-80">ItsLamba on itch.io</a>.
+            {uiCopy.footerDesc}{' '}
+            {uiCopy.footerBy} <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline hover:opacity-80">ItsLamba on itch.io</a>.
           </p>
           <p class="mt-3 text-xs font-mono-tech text-[#75777a]">
-            Regions: <a href="/" class="text-[#a9aaa6] hover:text-[#ffc21a]">English</a> · <a href="/es/" class="text-[#a9aaa6] hover:text-[#ffc21a]">Español</a> · <a href="/pt/" class="text-[#a9aaa6] hover:text-[#ffc21a]">Português</a>
+            {uiCopy.footerRegions}:{' '}
+            <a href={localePath('en', basePath)} data-locale-choice="en" class="text-[#a9aaa6] hover:text-[#ffc21a]">English</a> ·{' '}
+            <a href={localePath('es', basePath)} data-locale-choice="es" class="text-[#a9aaa6] hover:text-[#ffc21a]">Español</a> ·{' '}
+            <a href={localePath('pt', basePath)} data-locale-choice="pt" class="text-[#a9aaa6] hover:text-[#ffc21a]">Português</a>
           </p>
         </div>
         <div>
-          <p class="font-display uppercase tracking-wider text-[#f3f0e7] font-bold mb-2">Guides &amp; Mods</p>
+          <p class="font-display uppercase tracking-wider text-[#f3f0e7] font-bold mb-2">{uiCopy.footerGuidesTitle}</p>
           <ul class="space-y-1.5">
-            <li><a href="/" class="hover:text-[#ffc21a]">Play Wreckbox Online</a></li>
-            <li><a href="/mods/" class="hover:text-[#ffc21a]">Wreckbox Mods (.wmod) &amp; AI Builder</a></li>
-            <li><a href="/guides/controls-and-english/" class="hover:text-[#ffc21a]">Switch to English &amp; Hotkeys</a></li>
-            <li><a href="/guides/weapons-and-bombs/" class="hover:text-[#ffc21a]">5 Bombs &amp; Disasters Reference</a></li>
-            <li><a href="/updates/v2-3/" class="hover:text-[#ffc21a]">v2.0 – v2.3 Changelog</a></li>
+            {uiCopy.footerGuides.map((g) => (
+              <li><a href={g.href} class="hover:text-[#ffc21a]">{g.label}</a></li>
+            ))}
           </ul>
         </div>
         <div>
-          <p class="font-display uppercase tracking-wider text-[#f3f0e7] font-bold mb-2">Site &amp; Compliance</p>
+          <p class="font-display uppercase tracking-wider text-[#f3f0e7] font-bold mb-2">{uiCopy.footerLegalTitle}</p>
           <ul class="space-y-1.5">
-            <li><a href="/about/" class="hover:text-[#ffc21a]">About &amp; Attribution</a></li>
-            <li><a href="/privacy-policy/" class="hover:text-[#ffc21a]">Privacy Policy</a></li>
-            <li><a href="/terms/" class="hover:text-[#ffc21a]">Terms of Use</a></li>
-            <li><a href="/dmca/" class="hover:text-[#ffc21a]">DMCA &amp; Creator Rights</a></li>
+            {uiCopy.footerLegal.map((l) => (
+              <li><a href={l.href} class="hover:text-[#ffc21a]">{l.label}</a></li>
+            ))}
           </ul>
         </div>
       </div>
       <div class="border-t border-white/10 py-4 text-center text-xs text-[#75777a] px-4">
-        Not affiliated with or endorsed by ItsLamba. Official game hosted via itch.io embed.
+        {uiCopy.disclaimer}
       </div>
     </footer>
+
+    <script is:inline define:vars={{ pageLang: lang, isSharedPage }}>
+      (function () {
+        const STORAGE_KEY = 'wb_lang';
+        const navMap = {
+          en: {
+            home: '/',
+            play: ['/', 'Play Now'],
+            mods: ['/mods/', 'Mods (.wmod)'],
+            controls: ['/guides/controls-and-english/', 'Controls & English'],
+            bombs: ['/guides/weapons-and-bombs/', 'Bombs & Disasters'],
+            updates: ['/updates/v2-3/', 'v2.3 Updates'],
+          },
+          es: {
+            home: '/es/',
+            play: ['/es/', 'Jugar'],
+            mods: ['/es/mods/', 'Mods (.wmod)'],
+            controls: ['/es/guides/controls-and-english/', 'Controles e Idioma'],
+            bombs: ['/es/guides/weapons-and-bombs/', 'Bombas y Desastres'],
+            updates: ['/es/updates/v2-3/', 'Novedades v2.3'],
+          },
+          pt: {
+            home: '/pt/',
+            play: ['/pt/', 'Jogar'],
+            mods: ['/pt/mods/', 'Mods (.wmod)'],
+            controls: ['/pt/guides/controls-and-english/', 'Controles e Idioma'],
+            bombs: ['/pt/guides/weapons-and-bombs/', 'Armas e Bombas'],
+            updates: ['/pt/updates/v2-3/', 'Novidades v2.3'],
+          },
+        };
+
+        document.querySelectorAll('[data-locale-choice]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const c = el.getAttribute('data-locale-choice');
+            if (c) localStorage.setItem(STORAGE_KEY, c);
+          });
+        });
+
+        if (pageLang === 'es' || pageLang === 'pt') {
+          localStorage.setItem(STORAGE_KEY, pageLang);
+        }
+
+        if (isSharedPage) {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'es' || saved === 'pt') {
+            const cfg = navMap[saved];
+            const brand = document.getElementById('brand-home-link');
+            if (brand) brand.setAttribute('href', cfg.home);
+            document.querySelectorAll('[data-nav-key]').forEach((a) => {
+              const key = a.getAttribute('data-nav-key');
+              if (key && cfg[key]) {
+                a.setAttribute('href', cfg[key][0]);
+                a.textContent = cfg[key][1];
+              }
+            });
+            document.querySelectorAll('[data-locale-choice]').forEach((pill) => {
+              if (pill.closest('[aria-label="Language Switcher"]')) {
+                const c = pill.getAttribute('data-locale-choice');
+                if (c === saved) {
+                  pill.classList.add('bg-[#ffc21a]', 'text-[#1c1600]', 'font-bold');
+                  pill.classList.remove('text-[#a9aaa6]');
+                } else {
+                  pill.classList.remove('bg-[#ffc21a]', 'text-[#1c1600]', 'font-bold');
+                  pill.classList.add('text-[#a9aaa6]');
+                }
+              }
+            });
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

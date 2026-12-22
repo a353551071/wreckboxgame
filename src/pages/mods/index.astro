@@ -2,6 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HouseAdBanner from '../../components/HouseAdBanner.astro';
 
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/mods/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/mods/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/mods/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/mods/' },
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
@@ -18,6 +25,8 @@ const jsonLd = {
 <BaseLayout
   title="Wreckbox Mods (.wmod) — Install Guide, Community Mods & AI Prompt Builder"
   description="Learn how to install .wmod files in Wreckbox v2.3, discover verified community mods like Alien Apocalypse, and generate custom Wreckbox mod ideas with AI."
+  lang="en"
+  hreflangs={hreflangs}
   jsonLd={jsonLd}
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">

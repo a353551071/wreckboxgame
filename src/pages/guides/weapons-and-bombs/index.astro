@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/guides/weapons-and-bombs/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/guides/weapons-and-bombs/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/guides/weapons-and-bombs/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/guides/weapons-and-bombs/' },
+];
 ---
 
 <BaseLayout
   title="Wreckbox Bombs, Weapons & Disasters Guide (v2.3)"
   description="Complete breakdown of Wreckbox demolition tools, all 5 bomb types including 50 Mt nuclear blasts, natural disasters, and combat/sandbox maps."
+  lang="en"
+  hreflangs={hreflangs}
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
     <header class="border-b border-white/10 pb-6">

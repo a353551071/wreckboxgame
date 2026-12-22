@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="12" fill="#0c0e11"/>
-  <rect x="6" y="6" width="52" height="8" rx="2" fill="#ffc21a"/>
-  <path d="M16 24h32v6H36v22h-8V30H16z" fill="#f3f0e7"/>
-  <circle cx="46" cy="46" r="8" fill="#ff4b3a"/>
+  <!-- Main reinforced block / tower cracked in two -->
+  <path d="M12 22h22l-5 12 6 8-7 12H12V22z" fill="#ffc21a"/>
+  <path d="M40 20h12v34H34l6-11-6-9 6-14z" fill="#d99b08"/>
+  <!-- Floor / brick cutouts inside block -->
+  <rect x="17" y="28" width="6" height="6" rx="1" fill="#0c0e11"/>
+  <rect x="17" y="40" width="8" height="6" rx="1" fill="#0c0e11"/>
+  <rect x="42" y="26" width="5" height="6" rx="1" fill="#0c0e11"/>
+  <rect x="41" y="38" width="6" height="6" rx="1" fill="#0c0e11"/>
+  <!-- Impact fracture & flying debris -->
+  <path d="M35 10l-4 9 6 4-5 10 6 3-4 10" stroke="#ff4b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="8" width="6" height="6" rx="1" transform="rotate(-18 26 8)" fill="#ffc21a"/>
+  <rect x="43" y="9" width="5" height="5" rx="1" transform="rotate(20 43 9)" fill="#ff4b3a"/>
+  <circle cx="33" cy="21" r="3" fill="#f3f0e7"/>
 </svg>

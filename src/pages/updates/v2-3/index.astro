@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/updates/v2-3/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/updates/v2-3/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/updates/v2-3/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/updates/v2-3/' },
+];
 ---
 
 <BaseLayout
   title="Wreckbox v2.3 Update Changelog (v2.0 to v2.3)"
   description="Full Wreckbox version history from v2.0 Mods and Map Editor through v2.3 New Collapse Physics, 50 Mt Nuclear Blast, 5 Bombs, and 2x Mobile FPS."
+  lang="en"
+  hreflangs={hreflangs}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-8">
     <header class="border-b border-white/10 pb-6">

@@ -1,5 +1,6 @@
 ---
 interface Props {
+  lang?: 'en' | 'es' | 'pt';
   heading?: string;
   subtitle?: string;
   ctaLabel?: string;
@@ -7,11 +8,64 @@ interface Props {
 }
 
 const {
+  lang = 'en',
   heading = 'Play Wreckbox Online',
   subtitle = 'Demolish skyscrapers with real-time structural stress physics, 50 Mt nuclear blasts, natural disasters, and custom .wmod mods—free in your browser.',
   ctaLabel = '▶ Launch Wreckbox Now',
   langNote = 'Loads official itch.io embed (8.4 MB). Opens in another language?',
 } = Astro.props;
+
+const controlsHref =
+  lang === 'es'
+    ? '/es/guides/controls-and-english/'
+    : lang === 'pt'
+      ? '/pt/guides/controls-and-english/'
+      : '/guides/controls-and-english/';
+
+const stageCopy = {
+  en: {
+    theater: 'Theater Mode',
+    fullscreen: 'Fullscreen [F]',
+    builtBy: 'Official itch.io Web Build by',
+    switch3: 'Switch language in 3 clicks',
+    hotkeysLabel: 'Hotkeys (click game first):',
+    h: 'Hide UI',
+    t: 'Slow-Mo',
+    p: 'Pause',
+    r: 'New City',
+    f: 'Fullscreen',
+    tilde: 'Secrets',
+    bottomLang: 'Switch to English: Settings (⚙️) → Language →',
+  },
+  es: {
+    theater: 'Modo Teatro',
+    fullscreen: 'Pantalla Completa [F]',
+    builtBy: 'Versión Web Oficial en itch.io por',
+    switch3: 'Cambiar idioma en 3 clics',
+    hotkeysLabel: 'Teclas (haz clic en el juego):',
+    h: 'Ocultar UI',
+    t: 'Cámara Lenta',
+    p: 'Pausa',
+    r: 'Nueva Ciudad',
+    f: 'Pantalla Completa',
+    tilde: 'Secretos',
+    bottomLang: 'Cambiar a inglés: Ajustes (⚙️) → Language →',
+  },
+  pt: {
+    theater: 'Modo Teatro',
+    fullscreen: 'Tela Cheia [F]',
+    builtBy: 'Versão Web Oficial no itch.io por',
+    switch3: 'Mudar idioma em 3 cliques',
+    hotkeysLabel: 'Atalhos (clique no jogo):',
+    h: 'Ocultar UI',
+    t: 'Câmera Lenta',
+    p: 'Pausar',
+    r: 'Nova Cidade',
+    f: 'Tela Cheia',
+    tilde: 'Segredos',
+    bottomLang: 'Mudar para inglês: Settings (⚙️) → Language →',
+  },
+}[lang];
 
 const EMBED_URL = 'https://itch.io/embed-upload/21633410?color=0c0e11';
 const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
@@ -27,7 +81,7 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
         <span class="inline-block w-2 h-2 rounded-full bg-[#4cc38a]" aria-hidden="true"></span>
         <span class="font-display font-bold uppercase tracking-wider text-[#f3f0e7]">Wreckbox v2.3</span>
         <span class="text-[#75777a] hidden sm:inline">|</span>
-        <span class="text-[#a9aaa6] hidden sm:inline">Official itch.io Web Build by <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] hover:underline">ItsLamba</a></span>
+        <span class="text-[#a9aaa6] hidden sm:inline">{stageCopy.builtBy} <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] hover:underline">ItsLamba</a></span>
       </div>
       <div class="flex items-center gap-2">
         <button
@@ -35,14 +89,14 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
           type="button"
           class="px-2.5 py-1 text-xs font-mono-tech rounded border border-white/15 bg-white/5 text-[#f3f0e7] hover:border-[#ffc21a] hover:text-[#ffc21a] cursor-pointer"
         >
-          Theater Mode
+          {stageCopy.theater}
         </button>
         <button
           id="btn-fullscreen"
           type="button"
           class="px-2.5 py-1 text-xs font-mono-tech rounded bg-[#ffc21a] text-[#1c1600] font-bold hover:brightness-110 cursor-pointer"
         >
-          Fullscreen [F]
+          {stageCopy.fullscreen}
         </button>
         <a
           href={OFFICIAL_URL}
@@ -83,7 +137,7 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
             <span>{ctaLabel}</span>
           </button>
           <p class="mt-4 text-xs text-[#75777a]">
-            {langNote} <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Switch language in 3 clicks</a>.
+            {langNote} <a href={controlsHref} class="text-[#ffc21a] underline">{stageCopy.switch3}</a>.
           </p>
         </div>
       </div>
@@ -94,17 +148,17 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
     <!-- Bottom Controls & Language Strip -->
     <div class="px-4 py-2.5 border-t border-white/10 bg-[#171a1f] flex flex-wrap items-center justify-between gap-3 text-xs text-[#a9aaa6]">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-semibold text-[#f3f0e7]">Hotkeys (click game first):</span>
-        <span><kbd class="kbd-chip">H</kbd> Hide UI</span>
-        <span><kbd class="kbd-chip">T</kbd> Slow-Mo</span>
-        <span><kbd class="kbd-chip">P</kbd> Pause</span>
-        <span><kbd class="kbd-chip">R</kbd> New City</span>
-        <span><kbd class="kbd-chip">F</kbd> Fullscreen</span>
-        <span><kbd class="kbd-chip">~</kbd> Secrets</span>
+        <span class="font-semibold text-[#f3f0e7]">{stageCopy.hotkeysLabel}</span>
+        <span><kbd class="kbd-chip">H</kbd> {stageCopy.h}</span>
+        <span><kbd class="kbd-chip">T</kbd> {stageCopy.t}</span>
+        <span><kbd class="kbd-chip">P</kbd> {stageCopy.p}</span>
+        <span><kbd class="kbd-chip">R</kbd> {stageCopy.r}</span>
+        <span><kbd class="kbd-chip">F</kbd> {stageCopy.f}</span>
+        <span><kbd class="kbd-chip">~</kbd> {stageCopy.tilde}</span>
       </div>
       <div>
-        <a href="/guides/controls-and-english/" class="text-[#ffc21a] hover:underline font-medium">
-          Switch to English: Settings (⚙️) → Language →
+        <a href={controlsHref} class="text-[#ffc21a] hover:underline font-medium">
+          {stageCopy.bottomLang}
         </a>
       </div>
     </div>

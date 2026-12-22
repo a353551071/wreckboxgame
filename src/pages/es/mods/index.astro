@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/mods/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/mods/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/mods/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/mods/' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Cómo instalar y crear mods .wmod para Wreckbox',
+  description: 'Guía paso a paso para cargar archivos .wmod en Wreckbox v2.0+ y generar ideas de mods personalizados con IA.',
+  step: [
+    { '@type': 'HowToStep', name: 'Abrir menú de Mods', text: 'Inicia Wreckbox y entra al menú Mods desde la interfaz principal.' },
+    { '@type': 'HowToStep', name: 'Cargar archivo .wmod', text: 'Selecciona tu archivo .wmod descargado o propio desde el selector del panel Mods.' },
+    { '@type': 'HowToStep', name: 'Activar sin reiniciar', text: 'Activa o desactiva mods al instante: Wreckbox aplica los cambios .wmod sin reiniciar la partida.' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Mods de Wreckbox (.wmod) — Cómo Instalar, Mod Alien Apocalypse y Creador IA"
+  description="Aprende a instalar archivos .wmod en Wreckbox v2.3, descarga mods verificados de la comunidad y crea tus propias armas con nuestro generador de prompts IA."
+  lang="es"
+  canonical="https://wreckboxgame.com/es/mods/"
+  hreflangs={hreflangs}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Modding en Wreckbox v2.0+</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Centro de Mods (.wmod) y Generador con IA
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Desde la versión 2.0, Wreckbox admite archivos <code class="text-[#ffc21a]">.wmod</code> personalizados e incluye Editor de Mapas.
+        Puedes activar o desactivar mods en vivo sin reiniciar la partida, e incluso usar la especificación oficial del juego junto a una IA para crear armas y eventos nuevos.
+      </p>
+    </header>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Cómo instalar archivos .wmod en 3 pasos
+      </h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-[#a9aaa6]">
+        <li class="panel-deep p-4 rounded">
+          <div class="font-mono-tech text-[#ffc21a] font-bold mb-1">PASO 01</div>
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Consigue un archivo .wmod</h3>
+          <p>Descarga un mod <code class="text-[#ffc21a]">.wmod</code> gratuito desde la página de su autor en itch.io o exporta el tuyo desde el Editor de Mapas.</p>
+        </li>
+        <li class="panel-deep p-4 rounded">
+          <div class="font-mono-tech text-[#ffc21a] font-bold mb-1">PASO 02</div>
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Abre el menú Mods</h3>
+          <p>Dentro de Wreckbox, entra en <strong>Mods</strong> (o <em>Моды</em> si está en ruso) y selecciona la opción para cargar un archivo <code class="text-[#ffc21a]">.wmod</code> desde tu dispositivo.</p>
+        </li>
+        <li class="panel-deep p-4 rounded">
+          <div class="font-mono-tech text-[#ffc21a] font-bold mb-1">PASO 03</div>
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Activa sin reiniciar</h3>
+          <p>Activa o desactiva cada mod al momento. Si el navegador restringe el almacenamiento local, los mods cargados permanecen activos hasta cerrar la pestaña.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#4cc38a]">Mod Verificado de la Comunidad</span>
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Alien Apocalypse (por Celron the Great)
+      </h2>
+      <p class="text-sm text-[#a9aaa6] leading-relaxed mb-4">
+        Una de las expansiones <code class="text-[#ffc21a]">.wmod</code> más conocidas en el devlog oficial de Wreckbox: naves exploradoras, destructores y una nave nodriza con escudo atacan tu ciudad. También añade una <strong>Herramienta de Ciudadanos</strong> para inspeccionar nombre, edad, trabajo, familia, salud y rutina de civiles, policías, SWAT y bomberos.
+      </p>
+      <a
+        href="https://celronthegreat.itch.io/alien-apocalypse"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110"
+      >
+        Conseguir Alien Apocalypse en itch.io ↗
+      </a>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Qué pueden modificar los mods de Wreckbox
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#a9aaa6]">
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Armas y Herramientas</h3>
+          <p>Añade herramientas nuevas, proyectiles, explosivos, materiales de construcción y efectos de sonido.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Reglas Físicas Globales</h3>
+          <p>Ajusta gravedad, potencia de explosión, escala de daño, resistencia estructural y velocidad de simulación.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Mapas y Prefabs</h3>
+          <p>Convierte edificios diseñados en el Editor de Mapas (con puertas, escaleras, agua y red eléctrica) en módulos reutilizables.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">Eventos Dinámicos</h3>
+          <p>Dispara reacciones automáticas ante explosiones, derrumbes de plantas o heridas de ciudadanos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Asistente Interactivo</span>
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mt-1 mb-2">
+        Generador de Prompts IA para Mods .wmod
+      </h2>
+      <p class="text-sm text-[#a9aaa6] mb-5">
+        Dentro de Wreckbox, la guía <em>How to make a mod</em> trae una sección lista para pegar en ChatGPT o Claude. Usa este constructor para preparar la descripción de tu mod y pégala junto a la especificación oficial del juego.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <label class="block text-xs font-mono-tech uppercase text-[#a9aaa6]">
+          Categoría del Mod
+          <select id="mod-type" class="mt-1.5 w-full rounded bg-[#101216] border border-white/15 px-3 py-2 text-sm text-[#f3f0e7]">
+            <option value="Custom Demolition Tool / Weapon">Herramienta / Arma Personalizada</option>
+            <option value="Disaster &amp; Chaos Event">Desastre / Evento de Caos</option>
+            <option value="Global Physics &amp; Ruleset Override">Física y Reglas Globales</option>
+            <option value="Custom Structure / Map Pack">Pack de Estructuras / Mapas</option>
+          </select>
+        </label>
+        <label class="block text-xs font-mono-tech uppercase text-[#a9aaa6]">
+          Nombre del Mod
+          <input id="mod-name" type="text" value="Martillo Gravitatorio Orbital" maxlength="50" class="mt-1.5 w-full rounded bg-[#101216] border border-white/15 px-3 py-2 text-sm text-[#f3f0e7]" />
+        </label>
+        <label class="block text-xs font-mono-tech uppercase text-[#a9aaa6]">
+          Escala de Potencia / Gravedad
+          <select id="mod-scale" class="mt-1.5 w-full rounded bg-[#101216] border border-white/15 px-3 py-2 text-sm text-[#f3f0e7]">
+            <option value="Balanced (1.0x realistic stress)">Equilibrado (1.0x)</option>
+            <option value="Heavy Chaos (2.5x blast &amp; impulse)">Caos Pesado (2.5x)</option>
+            <option value="Low-Gravity Cinema (0.35x gravity + slow collapse)">Baja Gravedad (0.35x)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="block text-xs font-mono-tech uppercase text-[#a9aaa6] mb-3">
+        Comportamiento en Partida
+        <input id="mod-desc" type="text" value="Eleva los escombros cercanos durante 1.5 segundos antes de estrellarlos contra los cimientos del edificio." class="mt-1.5 w-full rounded bg-[#101216] border border-white/15 px-3 py-2 text-sm text-[#f3f0e7]" />
+      </label>
+
+      <pre id="prompt-out" class="panel-deep p-4 rounded text-xs font-mono-tech text-[#f3f0e7] whitespace-pre-wrap leading-relaxed mb-3"></pre>
+      <div class="flex items-center gap-3">
+        <button id="btn-copy-prompt" type="button" class="px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110 cursor-pointer">
+          Copiar Prompt IA
+        </button>
+        <span id="copy-status" class="text-xs font-mono-tech text-[#4cc38a] hidden">¡Copiado al portapapeles!</span>
+      </div>
+    </section>
+
+    <section class="panel-deep rounded-md p-5 border border-[#ff4b3a]/40 text-sm text-[#a9aaa6]">
+      <strong class="text-[#ff4b3a] uppercase font-mono-tech text-xs block mb-1">Términos del Creador (Wreckbox v2.3)</strong>
+      Puedes crear y compartir archivos <code class="text-[#ffc21a]">.wmod</code> gratis. ItsLamba prohíbe vender mods, hacer pasar un mod como oficial o resubir los archivos base del juego.
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const typeEl = document.getElementById('mod-type');
+    const nameEl = document.getElementById('mod-name');
+    const scaleEl = document.getElementById('mod-scale');
+    const descEl = document.getElementById('mod-desc');
+    const outEl = document.getElementById('prompt-out');
+    const copyBtn = document.getElementById('btn-copy-prompt');
+    const statusEl = document.getElementById('copy-status');
+
+    function render() {
+      if (!outEl) return;
+      const t = typeEl?.value || 'Custom Tool / Weapon';
+      const n = nameEl?.value || 'Mi Mod de Wreckbox';
+      const s = scaleEl?.value || 'Balanced (1.0x)';
+      const d = descEl?.value || '';
+      outEl.textContent =
+`Create a valid Wreckbox .wmod mod using the official in-game mod specification I will paste below.
+
+Mod Metadata:
+- Name: ${n}
+- Category: ${t}
+- Physics / Power Target: ${s}
+- Core Mechanic: ${d}
+
+Requirements:
+1. Follow every field name and constraint in the official Wreckbox mod guide strictly—do not invent unsupported keys.
+2. Keep performance smooth on large cities and avoid crashing the physics solver.
+3. Output the complete .wmod JSON/config cleanly plus step-by-step testing instructions.
+
+[Paste the "How to make a mod" specification from inside Wreckbox -> Mods here]`;
+    }
+
+    [typeEl, nameEl, scaleEl, descEl].forEach((el) => el && el.addEventListener('input', render));
+    render();
+
+    if (copyBtn && outEl) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(outEl.textContent || '').then(() => {
+          if (statusEl) {
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 2000);
+          }
+        });
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/guides/controls-and-english/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/guides/controls-and-english/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/guides/controls-and-english/' },
+];
+---
+
+<BaseLayout
+  title="Controles de Wreckbox y Cómo Cambiar el Idioma a Inglés (v2.3)"
+  description="Cómo cambiar Wreckbox de ruso o chino a inglés en 3 clics, todos los atajos de teclado (H, T, P, R, F, ~) y consejos para móvil y grabación."
+  lang="es"
+  canonical="https://wreckboxgame.com/es/guides/controls-and-english/"
+  hreflangs={hreflangs}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">Controles e Idioma</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Cómo Cambiar Wreckbox a Inglés y Todos los Atajos
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Wreckbox fue desarrollado por el creador independiente ItsLamba y detecta automáticamente el idioma del navegador (incluye inglés, ruso, chino y vietnamita, aunque todavía no español nativo). Si te aparece con textos como <code class="text-[#ffc21a]">Настройки</code> o caracteres chinos, puedes pasarlo a inglés en segundos.
+      </p>
+    </header>
+
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Cambiar Wreckbox a Inglés en 3 Clics
+      </h2>
+      <ol class="space-y-3 text-sm text-[#a9aaa6] list-decimal pl-5">
+        <li>
+          Abre el juego y entra al menú principal o al botón de <strong class="text-[#f3f0e7]">Ajustes</strong> en la esquina (icono de engranaje ⚙️ / <code class="text-[#ffc21a]">Настройки</code> / <code class="text-[#ffc21a]">设置</code>).
+        </li>
+        <li>
+          Busca el selector de <strong class="text-[#f3f0e7]">Language</strong> (<code class="text-[#ffc21a]">Язык</code> / <code class="text-[#ffc21a]">语言</code>).
+        </li>
+        <li>
+          Selecciona <strong class="text-[#f3f0e7]">English</strong> para usar toda la interfaz, herramientas y bombas en inglés.
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Atajos Oficiales de Teclado
+      </h2>
+      <p class="text-sm text-[#a9aaa6] mb-4">
+        Al jugar desde el navegador, <strong>haz clic una vez dentro del lienzo del juego</strong> para que las teclas actúen dentro de la simulación.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Tecla</th>
+              <th class="py-2 pr-4">Acción</th>
+              <th class="py-2">Uso Recomendado</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">H</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Ocultar / Mostrar Interfaz</td>
+              <td class="py-2.5">Limpia la pantalla para grabar clips en YouTube Shorts o TikTok.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">T</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Cámara Lenta (Slow-Mo)</td>
+              <td class="py-2.5">Observa cómo se agrieta el ladrillo y ceden las vigas cuadro por cuadro.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">P</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Pausar Física</td>
+              <td class="py-2.5">Coloca varias cargas de demolición sincronizadas antes de reanudar.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">R</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Generar Nueva Ciudad</td>
+              <td class="py-2.5">Reinicia el mapa al instante tras una prueba nuclear de 50 Mt.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">F</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Pantalla Completa</td>
+              <td class="py-2.5">O pulsa el botón amarillo de pantalla completa en la barra superior.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4"><kbd class="kbd-chip">~</kbd></td>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Secretos</td>
+              <td class="py-2.5">Atajo oficial de secretos dentro de la partida.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-3">
+        Modo Grabación y Rendimiento Móvil (v2.3)
+      </h2>
+      <ul class="space-y-2.5 text-sm text-[#a9aaa6] list-disc pl-5">
+        <li>
+          <strong class="text-[#f3f0e7]">Audio para Video y Directos:</strong> Wreckbox trae controles independientes para explosiones, ambiente y alertas, además de un <em>Modo Grabación</em> más suave para evitar saturar el micrófono.
+        </li>
+        <li>
+          <strong class="text-[#f3f0e7]">Consejo en Celular:</strong> La versión 2.3 duplicó casi los FPS en megaciudades con zoom alejado en teléfonos. Juega en horizontal y activa <strong>Pantalla Completa</strong>.
+        </li>
+      </ul>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>
