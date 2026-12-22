@@ -1,19 +1,28 @@
 ---
 import '../styles/tokens.css';
 
+interface HreflangItem {
+  lang: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description: string;
+  lang?: 'en' | 'es' | 'pt';
   canonical?: string;
   ogImage?: string;
+  hreflangs?: HreflangItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description,
+  lang = 'en',
   canonical = new URL(Astro.url.pathname, Astro.site).toString(),
   ogImage = 'https://wreckboxgame.com/images/wreckbox-cover.jpg',
+  hreflangs = [],
   jsonLd,
 } = Astro.props;
 
@@ -25,12 +34,18 @@ const navLinks = [
   { href: '/updates/v2-3/', label: 'v2.3 Updates' },
 ];
 
+const locales = [
+  { code: 'en', href: '/', label: 'EN' },
+  { code: 'es', href: '/es/', label: 'ES' },
+  { code: 'pt', href: '/pt/', label: 'PT' },
+];
+
 const currentPath = Astro.url.pathname;
 const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,6 +53,9 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hreflangs.map((h) => (
+      <link rel="alternate" hreflang={h.lang} href={h.href} />
+    ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WreckboxGame.com" />
@@ -56,30 +74,47 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
   <body class="min-h-screen flex flex-col">
     <div class="hazard-bar w-full" aria-hidden="true"></div>
     <header class="border-b border-white/10 bg-[#101216]/95 sticky top-0 z-30 backdrop-blur">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2.5 text-[#f3f0e7] hover:text-[#ffc21a] transition-colors shrink-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <a href={lang === 'es' ? '/es/' : lang === 'pt' ? '/pt/' : '/'} class="flex items-center gap-2.5 text-[#f3f0e7] hover:text-[#ffc21a] transition-colors shrink-0">
           <span class="inline-block w-3 h-3 bg-[#ffc21a] rounded-xs" aria-hidden="true"></span>
           <span class="font-display font-bold tracking-wider uppercase text-lg">Wreckbox</span>
           <span class="hidden sm:inline-block font-mono-tech text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-[#ffc21a]">v2.3</span>
         </a>
-        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm" aria-label="Primary Navigation">
-          {navLinks.map((item) => {
-            const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-            return (
+        <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+          <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto text-sm" aria-label="Primary Navigation">
+            {navLinks.map((item) => {
+              const active = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+              return (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'px-2.5 py-1.5 rounded whitespace-nowrap font-medium transition-colors',
+                    active
+                      ? 'bg-[#ffc21a] text-[#1c1600]'
+                      : 'text-[#a9aaa6] hover:text-[#f3f0e7] hover:bg-white/5',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+          <div class="flex items-center border border-white/15 rounded overflow-hidden shrink-0 text-[11px] font-mono-tech" aria-label="Language Switcher">
+            {locales.map((loc) => (
               <a
-                href={item.href}
+                href={loc.href}
                 class:list={[
-                  'px-2.5 py-1.5 rounded whitespace-nowrap font-medium transition-colors',
-                  active
-                    ? 'bg-[#ffc21a] text-[#1c1600]'
+                  'px-2 py-1 transition-colors',
+                  lang === loc.code
+                    ? 'bg-[#ffc21a] text-[#1c1600] font-bold'
                     : 'text-[#a9aaa6] hover:text-[#f3f0e7] hover:bg-white/5',
                 ]}
               >
-                {item.label}
+                {loc.label}
               </a>
-            );
-          })}
-        </nav>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
 
@@ -94,6 +129,9 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
           <p class="leading-relaxed">
             Unofficial fan hub, browser play launcher, and <code class="text-[#ffc21a]">.wmod</code> guide for the 2D physics demolition sandbox <strong>Wreckbox</strong>.
             Original game created by <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline hover:opacity-80">ItsLamba on itch.io</a>.
+          </p>
+          <p class="mt-3 text-xs font-mono-tech text-[#75777a]">
+            Regions: <a href="/" class="text-[#a9aaa6] hover:text-[#ffc21a]">English</a> · <a href="/es/" class="text-[#a9aaa6] hover:text-[#ffc21a]">Español</a> · <a href="/pt/" class="text-[#a9aaa6] hover:text-[#ffc21a]">Português</a>
           </p>
         </div>
         <div>

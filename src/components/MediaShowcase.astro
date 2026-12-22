@@ -1,0 +1,162 @@
+---
+interface CaptionSet {
+  sectionLabel: string;
+  galleryTitle: string;
+  videoTitle: string;
+  videoDesc: string;
+  watchLabel: string;
+  items: { src: string; alt: string; caption: string }[];
+}
+
+interface Props {
+  copy?: Partial<CaptionSet>;
+}
+
+const defaultItems = [
+  {
+    src: '/images/screenshots/nuke-skyscraper.jpg',
+    alt: 'Wreckbox nuclear mushroom cloud next to a tall multi-story skyscraper at sunset',
+    caption: '50 Mt nuclear blast shockwave & skyscraper collapse at sunset',
+  },
+  {
+    src: '/images/screenshots/port-tsunami.jpg',
+    alt: 'Wreckbox coastal port map with yellow and red cranes, cargo ship, and tsunami wave',
+    caption: 'Port map: giant tsunami wave hitting container ship & dock cranes',
+  },
+  {
+    src: '/images/screenshots/helicopter-raid.jpg',
+    alt: 'Wreckbox military helicopter rappelling troops onto a 4-story apartment building with underground bunker',
+    caption: 'Frontline combat: helicopter troop rappel, tank & furnished rooms',
+  },
+  {
+    src: '/images/screenshots/tank-structural-damage.jpg',
+    alt: 'Wreckbox tanks and APCs blasting lower floors out from under a multi-story building',
+    caption: 'Real-time stress physics: bottom floor blasted out under upper weight',
+  },
+  {
+    src: '/images/screenshots/night-tank-assault.jpg',
+    alt: 'Wreckbox nighttime battle under a full moon with burning house and tank',
+    caption: 'Night cycle: full moon sky, tank fire & subterranean bunker',
+  },
+  {
+    src: '/images/screenshots/apartment-demolition.jpg',
+    alt: 'Wreckbox daytime tank shelling a 4-story apartment building with underground shelter',
+    caption: 'Multi-layer apartment interiors & underground blast shelter',
+  },
+];
+
+const { copy = {} } = Astro.props;
+const sectionLabel = copy.sectionLabel || 'Real In-Game Footage & Screenshots';
+const galleryTitle = copy.galleryTitle || 'In-Game Screenshots (Official v2.3)';
+const videoTitle = copy.videoTitle || 'Official Wreckbox v2.3 Showcase Video';
+const videoDesc =
+  copy.videoDesc ||
+  'Watch developer ItsLamba demonstrate the new v2.3 collapse physics, 50 Mt nuclear shockwaves, five bomb types, and citizen family mechanics.';
+const watchLabel = copy.watchLabel || '▶ Load Official Trailer (YouTube)';
+const items = copy.items || defaultItems;
+const YT_ID = 'aM5Rmgz_UY8';
+---
+
+<section aria-labelledby="sec-media" class="space-y-8">
+  <!-- Official Gameplay Video Showcase (Click-to-Play facade for fast LCP) -->
+  <div class="panel-card rounded-md p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5 space-y-3">
+        <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">{sectionLabel}</span>
+        <h2 id="sec-media" class="font-display text-2xl font-bold uppercase text-[#f3f0e7]">
+          {videoTitle}
+        </h2>
+        <p class="text-sm text-[#a9aaa6] leading-relaxed">
+          {videoDesc}
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3 text-xs font-mono-tech">
+          <a
+            href={`https://www.youtube.com/watch?v=${YT_ID}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#ffc21a] underline hover:opacity-80"
+          >
+            Watch on YouTube ↗
+          </a>
+          <span class="text-[#75777a]">·</span>
+          <a
+            href="https://itslamba.itch.io/wreckbox"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#a9aaa6] underline hover:text-[#f3f0e7]"
+          >
+            Official itch.io page ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div id="yt-video-box" class="relative w-full aspect-video rounded overflow-hidden border border-white/15 bg-[#0c0e11]">
+          <div id="yt-facade" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <img
+              src="/images/screenshots/nuke-skyscraper.jpg"
+              alt="Wreckbox v2.3 Official Trailer Thumbnail"
+              class="absolute inset-0 w-full h-full object-cover opacity-55"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="relative z-10 bg-[#101216]/85 border border-white/15 px-5 py-3 rounded">
+              <button
+                id="btn-load-yt"
+                type="button"
+                class="px-5 py-2.5 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110 cursor-pointer"
+              >
+                {watchLabel}
+              </button>
+            </div>
+          </div>
+          <div id="yt-mount" class="hidden w-full h-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 Official In-Game Screenshots Gallery -->
+  <div>
+    <h3 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-4">{galleryTitle}</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {items.map((shot) => (
+        <figure class="panel-card rounded-md overflow-hidden group">
+          <div class="aspect-video overflow-hidden bg-[#0c0e11]">
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="px-3.5 py-2.5 text-xs text-[#a9aaa6] border-t border-white/10">
+            {shot.caption}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ YT_ID }}>
+  (function () {
+    const btn = document.getElementById('btn-load-yt');
+    const facade = document.getElementById('yt-facade');
+    const mount = document.getElementById('yt-mount');
+    if (!btn || !facade || !mount) return;
+    btn.addEventListener('click', () => {
+      if (mount.childElementCount > 0) return;
+      const ifr = document.createElement('iframe');
+      ifr.src = `https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1`;
+      ifr.title = 'Wreckbox v2.3 Official Trailer by ItsLamba';
+      ifr.className = 'w-full h-full border-0';
+      ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      ifr.allowFullscreen = true;
+      mount.appendChild(ifr);
+      facade.classList.add('hidden');
+      mount.classList.remove('hidden');
+    });
+  })();
+</script>

@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WreckboxStage from '../../components/WreckboxStage.astro';
+import MediaShowcase from '../../components/MediaShowcase.astro';
+import HouseAdBanner from '../../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'VideoGame',
+      name: 'Wreckbox',
+      alternateName: ['Wreck Box', 'Wreckbox 2.3'],
+      description:
+        'Sandbox 2D de destruição com física estrutural em tempo real, bomba nuclear de 50 Mt, tsunami, helicópteros e mods .wmod criado por ItsLamba.',
+      genre: ['Sandbox', 'Physics', 'Simulation'],
+      gamePlatform: ['Web Browser', 'PC', 'Mobile Web'],
+      applicationCategory: 'Game',
+      inLanguage: ['pt', 'en', 'zh', 'vi'],
+      author: { '@type': 'Person', name: 'ItsLamba', url: 'https://itslamba.itch.io/wreckbox' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+      url: 'https://wreckboxgame.com/pt/',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Como jogar Wreckbox online grátis no navegador?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Wreckbox v2.3 roda direto no navegador pela página oficial de ItsLamba no itch.io, sem precisar baixar instaladores no PC ou celular.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Como instalar mods (.wmod) no Wreckbox 2.0 e 2.3?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Use nossa página de Mods para gerar arquivos .wmod customizados via prompt de IA ou baixar modelos prontos para importar direto no menu Build/Mods do jogo.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Como mudar o idioma do Wreckbox para inglês?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'O jogo possui interface em inglês, chinês e vietnamita. Caso abra em outro idioma, clique na engrenagem de Configurações e altere o idioma para English.',
+          },
+        },
+      ],
+    },
+  ],
+};
+
+const mediaCopy = {
+  sectionLabel: 'Galeria e Vídeo Oficial v2.3',
+  galleryTitle: 'Capturas Reais do Jogo',
+  videoTitle: 'Trailer Oficial Wreckbox v2.3 — Nova Física de Colapso e Bomba Nuclear',
+  videoDesc:
+    'Gameplay oficial de ItsLamba no itch.io mostrando o colapso de prédios por gravidade, abrigos subterrâneos, tanques e explosão nuclear de 50 Mt.',
+  watchLabel: 'Assistir Trailer Oficial (YouTube)',
+  items: [
+    {
+      src: '/images/screenshots/nuke-skyscraper.jpg',
+      alt: 'Explosão nuclear de 50 Mt ao lado de um arranha-céu no Wreckbox',
+      caption: 'Detonação nuclear de 50 Mt com onda de choque destruindo arranha-céus e revelando o bunker.',
+    },
+    {
+      src: '/images/screenshots/port-tsunami.jpg',
+      alt: 'Tsunami invadindo o mapa do Porto e guindastes no Wreckbox',
+      caption: 'Desastre natural de tsunami cobrindo guindastes portuários e navio cargueiro no mapa Port.',
+    },
+    {
+      src: '/images/screenshots/helicopter-raid.jpg',
+      alt: 'Helicóptero militar descendo soldados sobre prédio de apartamentos no Wreckbox',
+      caption: 'Helicóptero militar desembarcando soldados sobre prédio mobiliado com bunker subterrâneo.',
+    },
+    {
+      src: '/images/screenshots/tank-structural-damage.jpg',
+      alt: 'Tanques destruindo os andares inferiores de um edifício no Wreckbox',
+      caption: 'Física de sustentação estrutural: destruir os andares de baixo faz o prédio ceder pelo peso.',
+    },
+    {
+      src: '/images/screenshots/night-tank-assault.jpg',
+      alt: 'Combate noturno com tanque atirando em casa pegando fogo no Wreckbox',
+      caption: 'Cenário noturno sob lua cheia com tanques disparando contra casa em chamas.',
+    },
+    {
+      src: '/images/screenshots/apartment-demolition.jpg',
+      alt: 'Demolição de prédio residencial com tanque e abrigo subterrâneo no Wreckbox',
+      caption: 'Demolição diurna com artilharia de tanque atingindo bloco residencial com porão.',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Jogar Wreckbox Online Grátis (v2.3) — Sandbox de Destruição e Mods"
+  description="Jogue Wreckbox v2.3 grátis no navegador. Guia em português com atalhos de teclado, bomba nuclear 50 Mt, tsunami, como mudar para inglês e criar mods .wmod."
+  lang="pt"
+  canonical="https://wreckboxgame.com/pt/"
+  hreflangs={hreflangs}
+  jsonLd={jsonLd}
+>
+  <WreckboxStage
+    heading="Jogar Wreckbox Online (v2.3)"
+    subtitle="Sandbox 2D de destruição com física realista de colapso, bomba nuclear de 50 Mt, tsunamis, helicópteros e suporte completo para mods .wmod no itch.io."
+    ctaLabel="Abrir Wreckbox v2.3 no itch.io ↗"
+    langNote="O jogo abriu em chinês? Clique na engrenagem (Configurações) dentro do jogo e mude o idioma para English."
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 space-y-12">
+    <section class="grid md:grid-cols-3 gap-5">
+      <div class="panel-card rounded-md p-5">
+        <span class="tag-badge">Atalhos no PC</span>
+        <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mt-2 mb-2">
+          Comandos Rápidos
+        </h2>
+        <ul class="text-sm text-[#c8cdd6] space-y-1.5">
+          <li><kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">H</kbd> Ocultar ou exibir a interface</li>
+          <li><kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">T</kbd> Câmera lenta (Slow Motion)</li>
+          <li><kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">P</kbd> Pausar simulação</li>
+          <li><kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">R</kbd> Resetar mapa atual</li>
+          <li><kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">F</kbd> Tela cheia / <kbd class="px-1.5 py-0.5 bg-[#1b1f27] rounded text-[#ff6b35]">~</kbd> Console</li>
+        </ul>
+      </div>
+
+      <div class="panel-card rounded-md p-5">
+        <span class="tag-badge">Wreck Box itch.io</span>
+        <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mt-2 mb-2">
+          Versão 2.0 e 2.3 Online
+        </h2>
+        <p class="text-sm text-[#c8cdd6] leading-relaxed">
+          Procurando <strong>Wreck Box itch.io</strong> ou <strong>Wreckbox 2.0</strong>? A versão atual v2.3 de <strong>ItsLamba</strong> traz física avançada de desabamento, cidadãos com rotinas, búnkeres e bombas de 50 Mt rodando direto no navegador.
+        </p>
+      </div>
+
+      <div class="panel-card rounded-md p-5">
+        <span class="tag-badge">Wreckbox Mods</span>
+        <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mt-2 mb-2">
+          Criador de Mods .wmod
+        </h2>
+        <p class="text-sm text-[#c8cdd6] leading-relaxed mb-3">
+          Crie armas, veículos e explosivos customizados no formato <code class="text-[#ff6b35]">.wmod</code> usando nosso gerador de prompts pronto para copiar na IA.
+        </p>
+        <a
+          href="/mods/"
+          class="inline-block text-xs font-mono uppercase tracking-wider text-[#ff6b35] hover:underline"
+        >
+          Acessar Hub de Mods .wmod →
+        </a>
+      </div>
+    </section>
+
+    <MediaShowcase copy={mediaCopy} />
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Perguntas Frequentes (PT-BR)
+      </h2>
+      <div class="space-y-4 text-sm text-[#c8cdd6]">
+        <div>
+          <h3 class="font-semibold text-[#f3f0e7]">Tem como jogar Wreckbox no celular Android?</h3>
+          <p class="mt-1">
+            Sim. Embora muita gente procure APK na internet, o próprio Wreckbox v2.3 no itch.io abre direto no Chrome do celular em modo paisagem, sem downloads suspeitos.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-[#f3f0e7]">Por que o jogo não tem tradução oficial em português?</h3>
+          <p class="mt-1">
+            Até a versão v2.3, ItsLamba disponibilizou suporte oficial para inglês, chinês e vietnamita. Se aparecer em chinês, abra o ícone de engrenagem e selecione <strong>English</strong>.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-[#f3f0e7]">Guias completos em inglês e novidades</h3>
+          <p class="mt-1">
+            Veja mais detalhes:
+            <a href="/guides/controls-and-english/" class="text-[#ff6b35] hover:underline">Controles e Idioma</a> ·
+            <a href="/guides/weapons-and-bombs/" class="text-[#ff6b35] hover:underline">Armas e Bombas</a> ·
+            <a href="/updates/v2-3/" class="text-[#ff6b35] hover:underline">Changelog v2.3</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

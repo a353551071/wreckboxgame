@@ -1,7 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WreckboxStage from '../components/WreckboxStage.astro';
+import MediaShowcase from '../components/MediaShowcase.astro';
 import HouseAdBanner from '../components/HouseAdBanner.astro';
+
+const hreflangs = [
+  { lang: 'en', href: 'https://wreckboxgame.com/' },
+  { lang: 'es', href: 'https://wreckboxgame.com/es/' },
+  { lang: 'pt', href: 'https://wreckboxgame.com/pt/' },
+  { lang: 'x-default', href: 'https://wreckboxgame.com/' },
+];
 
 const faqItems = [
   {
@@ -69,6 +77,8 @@ const jsonLd = [
 <BaseLayout
   title="Play Wreckbox Online (v2.3) — 2D Physics Destruction Sandbox & Mods"
   description="Play Wreckbox v2.3 free in your browser. Explore real-time structural collapse physics, 50 Mt nuclear bombs, hotkeys, English language guide, and free .wmod mods."
+  lang="en"
+  hreflangs={hreflangs}
   jsonLd={jsonLd}
 >
   <WreckboxStage />
@@ -193,6 +203,8 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    <MediaShowcase />
 
     <HouseAdBanner />
 

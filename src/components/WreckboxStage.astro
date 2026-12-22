@@ -1,4 +1,18 @@
 ---
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  langNote?: string;
+}
+
+const {
+  heading = 'Play Wreckbox Online',
+  subtitle = 'Demolish skyscrapers with real-time structural stress physics, 50 Mt nuclear blasts, natural disasters, and custom .wmod mods—free in your browser.',
+  ctaLabel = '▶ Launch Wreckbox Now',
+  langNote = 'Loads official itch.io embed (8.4 MB). Opens in another language?',
+} = Astro.props;
+
 const EMBED_URL = 'https://itch.io/embed-upload/21633410?color=0c0e11';
 const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
 ---
@@ -41,14 +55,13 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
       </div>
     </div>
 
-    <!-- Game Viewport (16:9 bounded so toolbar + controls stay visible above fold) -->
+    <!-- Game Viewport -->
     <div id="stage-viewport" class="relative w-full aspect-video min-h-[420px] max-h-[78vh] bg-[#0c0e11] flex items-center justify-center">
-      <!-- Click-to-Play Facade for fast LCP -->
       <div id="stage-facade" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-[#0c0e11]">
         <img
           src="/images/wreckbox-cover.jpg"
           alt="Wreckbox 2D Physics Destruction Sandbox"
-          class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+          class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
           loading="eager"
           decoding="async"
         />
@@ -57,25 +70,24 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
             2D Physics Destruction Sandbox · v2.3
           </div>
           <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-[#f3f0e7] mb-3">
-            Play Wreckbox Online
+            {heading}
           </h1>
           <p class="text-sm sm:text-base text-[#a9aaa6] mb-6 leading-relaxed">
-            Demolish skyscrapers with real-time structural stress physics, 50 Mt nuclear blasts, natural disasters, and custom <code class="text-[#ffc21a]">.wmod</code> mods—free in your browser.
+            {subtitle}
           </p>
           <button
             id="btn-launch-game"
             type="button"
             class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase tracking-wider text-base sm:text-lg hover:brightness-110 active:scale-[0.99] transition cursor-pointer shadow-lg"
           >
-            <span>▶ Launch Wreckbox Now</span>
+            <span>{ctaLabel}</span>
           </button>
           <p class="mt-4 text-xs text-[#75777a]">
-            Loads official itch.io embed (8.4 MB). Opens in Russian? <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Switch to English in 3 clicks</a>.
+            {langNote} <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Switch language in 3 clicks</a>.
           </p>
         </div>
       </div>
 
-      <!-- Iframe mount point -->
       <div id="iframe-mount" class="hidden w-full h-full"></div>
     </div>
 
@@ -92,7 +104,7 @@ const OFFICIAL_URL = 'https://itslamba.itch.io/wreckbox';
       </div>
       <div>
         <a href="/guides/controls-and-english/" class="text-[#ffc21a] hover:underline font-medium">
-          Need English? Settings (⚙️) → Language → English →
+          Switch to English: Settings (⚙️) → Language →
         </a>
       </div>
     </div>
