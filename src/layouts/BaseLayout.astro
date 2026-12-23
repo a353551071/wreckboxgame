@@ -167,6 +167,12 @@ const ldList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     {ldList.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBWCNVWK"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
   </head>
   <body class="min-h-screen flex flex-col">
     <div class="hazard-bar w-full" aria-hidden="true"></div>
