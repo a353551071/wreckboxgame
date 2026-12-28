@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WreckboxStage from '../../components/WreckboxStage.astro';
+import HouseAdBanner from '../../components/HouseAdBanner.astro';
+
+const faqItems = [
+  {
+    q: 'Can I play Wreck Box from itch.io directly in my browser?',
+    a: 'Yes. The launcher above embeds the official Wreckbox v2.3 HTML5 build hosted on itch.io by developer ItsLamba. No executable or APK installer is required on desktop or mobile browsers.',
+  },
+  {
+    q: 'How is WreckboxGame.com related to itslamba.itch.io/wreckbox?',
+    a: 'WreckboxGame.com is an unofficial fan hub and documentation portal. When you click Launch, the iframe loads the official itch.io build directly from itch.io servers while adding English hotkey references, Russian-to-English instructions, and .wmod guides.',
+  },
+  {
+    q: 'Why does the itch.io build sometimes start in Russian?',
+    a: 'ItsLamba built Wreckbox in Russian first, so certain browser locales default to Russian menus (Настройки). Open Settings (gear icon) → Language (Язык) → English to switch the full UI immediately.',
+  },
+  {
+    q: 'Is Wreckbox on itch.io different from the Windows PC or Android version?',
+    a: 'All three platforms run Wreckbox v2.3 with the same structural collapse physics, 50 Mt nuclear blasts, and .wmod support. The standalone Windows ZIP and Android build run offline, while the itch.io browser build plays instantly with zero setup.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Wreck Box itch.io — Play Wreckbox v2.3 Online in Browser',
+    url: 'https://wreckboxgame.com/wreck-box-itch-io/',
+    description:
+      'Play the official Wreckbox v2.3 itch.io web build in your browser, compare itch.io HTML5 vs Windows PC & Android, switch from Russian to English, and load .wmod mods.',
+    isPartOf: { '@type': 'WebSite', name: 'WreckboxGame.com', url: 'https://wreckboxgame.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Wreck Box itch.io — Play Wreckbox v2.3 Online in Browser"
+  description="Looking for Wreck Box on itch.io? Launch the official Wreckbox v2.3 HTML5 embed online, switch from Russian to English in 3 clicks, and use .wmod mods safely."
+  lang="en"
+  jsonLd={jsonLd}
+>
+  <WreckboxStage
+    heading="Wreck Box on itch.io"
+    subtitle="Launch the official Wreckbox v2.3 HTML5 build by ItsLamba right in your browser—plus itch.io web vs PC comparison, 3-click English setup, and .wmod loading tips."
+    ctaLabel="Launch Wreckbox (itch.io Build)"
+  />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-8 space-y-10">
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-3">
+        Official itch.io Web Build vs Windows PC &amp; Android
+      </h2>
+      <p class="text-sm text-[#a9aaa6] mb-4 leading-relaxed">
+        The stage above loads <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline">itslamba.itch.io/wreckbox</a> directly via itch.io&apos;s official embed (<code class="text-[#ffc21a]">8.4 MB</code> download). Pick the platform that fits how you want to play:
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Edition</th>
+              <th class="py-2 pr-4">Where to Launch</th>
+              <th class="py-2 pr-4">Mods (.wmod)</th>
+              <th class="py-2">Best For</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">itch.io Web (HTML5)</td>
+              <td class="py-2.5 pr-4">Browser (Desktop &amp; Mobile)</td>
+              <td class="py-2.5 pr-4">Supported in-game</td>
+              <td class="py-2.5">Instant zero-install play at school, work, or Chromebooks</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Windows Desktop ZIP</td>
+              <td class="py-2.5 pr-4">Official itch.io download</td>
+              <td class="py-2.5 pr-4">Full local folder access</td>
+              <td class="py-2.5">Massive megacities, multi-bomb tests, and offline play</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Android Build</td>
+              <td class="py-2.5 pr-4">Google Play / Official itch.io</td>
+              <td class="py-2.5 pr-4">Touch UI + v2.3 FPS boost</td>
+              <td class="py-2.5">Portable 2D demolition on phones and tablets</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="panel-card rounded-md p-6">
+        <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-3">
+          3-Step Fix If It Loads in Russian
+        </h2>
+        <ol class="space-y-2 text-sm text-[#a9aaa6] list-decimal pl-5">
+          <li>Open the gear icon (<strong class="text-[#f3f0e7]">Настройки</strong>) in the main menu.</li>
+          <li>Select <strong class="text-[#f3f0e7]">Язык</strong> (Language).</li>
+          <li>Choose <strong class="text-[#f3f0e7]">English</strong>, then return to build or demolish cities.</li>
+        </ol>
+        <p class="mt-4 text-xs text-[#a9aaa6]">
+          Need stream hotkeys (<kbd class="kbd-chip">H</kbd>, <kbd class="kbd-chip">T</kbd>, <kbd class="kbd-chip">P</kbd>, <kbd class="kbd-chip">R</kbd>)? See our <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Controls &amp; English Guide →</a>
+        </p>
+      </article>
+
+      <article class="panel-card rounded-md p-6">
+        <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-3">
+          Adding Community Mods on itch.io
+        </h2>
+        <p class="text-sm text-[#a9aaa6] leading-relaxed mb-3">
+          Creators publish custom <code class="text-[#ffc21a]">.wmod</code> weapons, disasters, and maps directly on itch.io. You can download safe <code class="text-[#ffc21a]">.wmod</code> files or generate your own JSON add-ons from our browser builder.
+        </p>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <a href="/mods/" class="text-[#ffc21a] font-semibold hover:underline">Browse .wmod Mods &amp; Builder →</a>
+          <a href="/guides/weapons-and-bombs/" class="text-[#a9aaa6] hover:text-[#f3f0e7] underline">v2.3 Bomb Guide</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Wreck Box itch.io FAQ
+      </h2>
+      <div class="space-y-4">
+        {faqItems.map((item) => (
+          <div class="border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
+            <h3 class="font-semibold text-[#f3f0e7] text-sm mb-1">{item.q}</h3>
+            <p class="text-sm text-[#a9aaa6] leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>
