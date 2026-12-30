@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const faqItems = [
+  {
+    q: 'Do I need to restart Wreckbox after editing or loading a .wmod file?',
+    a: 'No. Since Wreckbox v2.0, .wmod files are hot-toggleable inside the in-game Mods menu. You can switch a mod on or off during a session without restarting the game.',
+  },
+  {
+    q: 'How do I use ChatGPT or Claude to write a working Wreckbox mod?',
+    a: 'Open Mods inside Wreckbox and copy the built-in "How to make a mod" specification text. Pair that official spec with a clear gameplay goal using our AI Prompt Builder on the Mods Hub so the model follows only supported parameters.',
+  },
+  {
+    q: 'What is the difference between a .wreck file and a .wmod file?',
+    a: 'The built-in Map Editor lets you export custom cities and destructible structures as .wreck map packs or package assets, physics tweaks, tools, and event triggers into .wmod mod files.',
+  },
+  {
+    q: 'Can I sell custom Wreckbox .wmod mods or bundle the game with my mod?',
+    a: 'No. Developer ItsLamba permits creating and sharing .wmod mods for free, but strictly prohibits selling mods, claiming an unofficial mod is an official Wreckbox release, or re-uploading/mirroring the base game files.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Make Custom Wreckbox Mods (.wmod)',
+    description:
+      'Step-by-step guide to creating custom .wmod mods for Wreckbox v2.3 using the built-in Map Editor and official in-game AI specification, plus hot-load testing and licensing rules.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Switch to English and Open the Mods Guide',
+        text: 'If the menu loads in Russian, open Settings (Настройки) -> Language (Язык) -> English, then open the Mods panel to view the built-in "How to make a mod" spec.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Draft Your Spec or Build a Map in the Map Editor',
+        text: 'Use the interactive Map Editor to carve terrain, wire rooms/water/power grids, inspect red overload stress overlays, or combine the official mod spec with our AI Prompt Builder.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Export and Hot-Load Your .wmod File',
+        text: 'Export your .wmod package, select it from the in-game Mods file loader, and toggle it on immediately without restarting Wreckbox.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Stress-Test Physics and Share for Free',
+        text: 'Test collapses with Slow Motion (T) and Pause (P) on a standard City map first, then publish free .wmod downloads on itch.io with attribution to ItsLamba.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="How to Make Wreckbox Mods (.wmod) — Map Editor & AI Mod Guide (v2.3)"
+  description="Complete step-by-step guide on how to make Wreckbox .wmod mods using the built-in Map Editor and official AI mod spec, hot-load testing tips, and creator rules."
+  lang="en"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <nav aria-label="Breadcrumb" class="font-mono-tech text-xs text-[#a9aaa6] flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-[#ffc21a]">Play Wreckbox</a>
+      <span>/</span>
+      <a href="/mods/" class="hover:text-[#ffc21a]">Mods (.wmod)</a>
+      <span>/</span>
+      <span class="text-[#ffc21a]">How to Make .wmod Mods</span>
+    </nav>
+
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">
+        Wreckbox v2.0–v2.3 Modding Manual
+      </span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        How to Make Wreckbox Mods (.wmod)
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Wreckbox supports two official creation workflows right out of the box: building custom structures and stress-tested maps in the built-in <strong class="text-[#f3f0e7]">Map Editor</strong>, or authoring <code class="text-[#ffc21a]">.wmod</code> weapons, disasters, physics overrides, and event reactions using the game&apos;s <strong class="text-[#f3f0e7]">AI-ready modding specification</strong>.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/mods/#mod-type"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110"
+        >
+          Open AI .wmod Prompt Builder →
+        </a>
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded border border-white/15 bg-[#171a1f] text-[#f3f0e7] font-display font-bold uppercase text-sm hover:border-[#ffc21a]"
+        >
+          Launch Wreckbox in Browser
+        </a>
+      </div>
+    </header>
+
+    <!-- Two Creation Paths -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+        <div class="font-mono-tech text-xs text-[#ffc21a] uppercase mb-1">Workflow A · Visual &amp; Zero Code</div>
+        <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-3">
+          In-Game Map Editor (.wreck / .wmod)
+        </h2>
+        <p class="text-sm text-[#a9aaa6] leading-relaxed mb-3">
+          Best when you want custom skylines, destructible bridges, bunker complexes, or disaster arenas without touching JSON or scripts:
+        </p>
+        <ul class="space-y-2 text-sm text-[#a9aaa6] list-disc pl-5">
+          <li>Sculpt or excavate ground terrain to expose foundations before detonation.</li>
+          <li>Frame multi-story buildings with <strong class="text-[#f3f0e7]">rooms, doors, stairs, water pools, and power grids</strong> (v2.3 adds passthrough blocks and usable furniture for citizens).</li>
+          <li>Toggle <strong class="text-[#f3f0e7]">live red overload stress overlays</strong> to spot sagging beams before you export.</li>
+          <li>Export finished builds as <code class="text-[#ffc21a]">.wreck</code> map packages or wrap them into <code class="text-[#ffc21a]">.wmod</code> bundles.</li>
+        </ul>
+      </article>
+
+      <article class="panel-card rounded-md p-6 border-t-4 border-t-[#4cc38a]">
+        <div class="font-mono-tech text-xs text-[#4cc38a] uppercase mb-1">Workflow B · Official AI Spec</div>
+        <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-3">
+          AI-Assisted .wmod Authoring
+        </h2>
+        <p class="text-sm text-[#a9aaa6] leading-relaxed mb-3">
+          Inside Wreckbox&apos;s <strong class="text-[#f3f0e7]">Mods → How to make a mod</strong> panel, developer ItsLamba provides a structured specification formatted specifically to paste into an AI assistant:
+        </p>
+        <ol class="space-y-2 text-sm text-[#a9aaa6] list-decimal pl-5">
+          <li>Open Wreckbox (switch language to English via <a href="/guides/controls-and-english/" class="text-[#ffc21a] underline">Settings → Language</a> if it opened in Russian).</li>
+          <li>Copy the official in-game <strong class="text-[#f3f0e7]">How to make a mod</strong> reference block verbatim—never let an AI guess field names from memory.</li>
+          <li>Combine that official spec with our <a href="/mods/" class="text-[#ffc21a] underline">AI Prompt Builder</a> so the output strictly obeys supported keys.</li>
+          <li>Save the generated config as a <code class="text-[#ffc21a]">.wmod</code> file and load it in the <strong class="text-[#f3f0e7]">Mods</strong> menu.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- Mod Capabilities Matrix -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        What a .wmod Mod Can Officially Modify
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Mod Layer</th>
+              <th class="py-2 pr-4">Supported Customization</th>
+              <th class="py-2">Recommended Test Map / Tool</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Weapons &amp; Tools</td>
+              <td class="py-2.5 pr-4">Custom tools, projectiles, explosives, materials, and custom sound effects</td>
+              <td class="py-2.5">City or Suburb with <kbd class="kbd-chip">T</kbd> Slow Motion</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Global Physics Rules</td>
+              <td class="py-2.5 pr-4">Gravity, explosion impulse/power, damage scaling, structural durability, sim speed</td>
+              <td class="py-2.5">Multi-story tower stress test in Industrial / City</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Buildings &amp; Maps</td>
+              <td class="py-2.5 pr-4">Custom prefabs and arenas with rooms, doors, stairs, water, and power grids</td>
+              <td class="py-2.5">Map Editor red overload stress overlay</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Events &amp; Interactions</td>
+              <td class="py-2.5 pr-4">Scripted triggers reacting to explosions, structural failures, or citizen states</td>
+              <td class="py-2.5">Compare real behavior against <em>Alien Apocalypse</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hot-load testing & Troubleshooting -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Hot-Load Testing Checklist &amp; Common Pitfalls
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-[#a9aaa6]">
+        <div class="panel-deep p-4 rounded space-y-2">
+          <h3 class="text-[#f3f0e7] font-semibold">1. Hot-Toggle Without Restarting</h3>
+          <p>
+            Once you load a <code class="text-[#ffc21a]">.wmod</code> file in the Mods panel, turn it on and trigger a fresh skyline with <kbd class="kbd-chip">R</kbd>. You can toggle mods off between runs without refreshing the browser tab.
+          </p>
+        </div>
+        <div class="panel-deep p-4 rounded space-y-2">
+          <h3 class="text-[#f3f0e7] font-semibold">2. Start on Suburb, Not Megapolis</h3>
+          <p>
+            High blast multipliers or looping particle events can overwhelm huge skylines first. Verify stability on <strong class="text-[#f3f0e7]">Suburb</strong> or <strong class="text-[#f3f0e7]">City</strong> using <kbd class="kbd-chip">P</kbd> Pause before placing charges on Megapolis.
+          </p>
+        </div>
+        <div class="panel-deep p-4 rounded space-y-2">
+          <h3 class="text-[#f3f0e7] font-semibold">3. Restricted Browser Storage Behavior</h3>
+          <p>
+            In privacy-hardened browsers or iframe sandboxes where persistent storage is limited, imported <code class="text-[#ffc21a]">.wmod</code> files still work for your active session—keep your source <code class="text-[#ffc21a]">.wmod</code> file saved locally so you can reload it anytime.
+          </p>
+        </div>
+        <div class="panel-deep p-4 rounded space-y-2">
+          <h3 class="text-[#f3f0e7] font-semibold">4. Study Real Working Examples</h3>
+          <p>
+            Check <a href="https://celronthegreat.itch.io/alien-apocalypse" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline">Alien Apocalypse by Celron the Great ↗</a>—it adds multi-tier UFO attackers plus a working Citizen Tool showing civilian schedules, families, and health status.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Terms -->
+    <section class="panel-deep rounded-md p-5 border border-[#ff4b3a]/40 text-sm text-[#a9aaa6]">
+      <strong class="text-[#ff4b3a] uppercase font-mono-tech text-xs block mb-1">
+        Official Creator Boundaries (ItsLamba)
+      </strong>
+      Free community <code class="text-[#ffc21a]">.wmod</code> mods and maps are explicitly allowed—publish them for free on itch.io with clear credit to <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline">ItsLamba</a>. Never sell <code class="text-[#ffc21a]">.wmod</code> files, impersonate an official Wreckbox build, or mirror/re-upload the core game <code class="text-[#ffc21a]">index.html</code>.
+    </section>
+
+    <!-- FAQ -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Wreckbox Modding FAQ
+      </h2>
+      <div class="space-y-4">
+        {faqItems.map((item) => (
+          <div class="border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
+            <h3 class="font-semibold text-[#f3f0e7] text-sm mb-1">{item.q}</h3>
+            <p class="text-sm text-[#a9aaa6] leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>
