@@ -4,8 +4,13 @@ Play **Wreckbox (v2.3)** directly in your browser and explore English/Spanish/Po
 
 - **Live Site**: [wreckboxgame.com](https://wreckboxgame.com/)
 - **Wreckbox Mods (.wmod) Hub & AI Builder**: [wreckboxgame.com/mods/](https://wreckboxgame.com/mods/)
+- **How to Make `.wmod` Mods (Map Editor & AI Spec)**: [wreckboxgame.com/mods/how-to-make-wmod/](https://wreckboxgame.com/mods/how-to-make-wmod/)
 - **5 Bomb Types & Disasters Guide**: [wreckboxgame.com/guides/weapons-and-bombs/](https://wreckboxgame.com/guides/weapons-and-bombs/)
+- **Map Editor & Structural Building Guide**: [wreckboxgame.com/guides/map-editor-and-buildings/](https://wreckboxgame.com/guides/map-editor-and-buildings/)
+- **7 Disasters, Frontline Combat & Secrets Guide**: [wreckboxgame.com/guides/disasters-and-secrets/](https://wreckboxgame.com/guides/disasters-and-secrets/)
 - **English Language Switch & Hotkeys (`H`, `T`, `P`, `R`)**: [wreckboxgame.com/guides/controls-and-english/](https://wreckboxgame.com/guides/controls-and-english/)
+- **Web vs Windows PC & Android Editions**: [wreckboxgame.com/platforms-and-download/](https://wreckboxgame.com/platforms-and-download/)
+- **Wreck Box itch.io Browser Guide**: [wreckboxgame.com/wreck-box-itch-io/](https://wreckboxgame.com/wreck-box-itch-io/)
 - **v2.3 Update Notes**: [wreckboxgame.com/updates/v2-3/](https://wreckboxgame.com/updates/v2-3/)
 
 ## Architecture Highlights

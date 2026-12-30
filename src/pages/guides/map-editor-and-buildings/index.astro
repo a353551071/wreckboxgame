@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../../components/HouseAdBanner.astro';
+
+const faqItems = [
+  {
+    q: 'Can you build your own destructible cities online in Wreckbox?',
+    a: 'Yes. Since Wreckbox v2.0, the built-in Map Editor lets you sculpt ground terrain, construct multi-story buildings with rooms, doors, stairs, water, and power grids, inspect live overload stress, and test collapses directly in the browser.',
+  },
+  {
+    q: 'How do red overload stress overlays work in the Wreckbox Map Editor?',
+    a: 'As you frame tall towers or wide bridges, the editor highlights overloaded beams and slabs in red so you can spot weak load paths before triggering physics or saving the map.',
+  },
+  {
+    q: 'What did Wreckbox v2.3 add for custom builders?',
+    a: 'Wreckbox v2.3 added passthrough blocks for deeper interiors, citizens interacting with placed furniture inside apartments, and updated fracture physics where brick breaks along mortar joints, wood splits along the grain, and overhanging slabs snap realistically.',
+  },
+  {
+    q: 'What file formats does the Wreckbox Map Editor export?',
+    a: 'You can save and share your custom arenas as .wreck map files or package custom buildings and rules inside .wmod mods for instant hot-loading in the Mods menu.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Build Destructible Cities in the Wreckbox Map Editor',
+    description:
+      'Guide to building custom structures online in the Wreckbox v2.3 Map Editor: terrain carving, rooms, power grids, red stress overlays, and exporting .wreck or .wmod maps.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Sculpt Terrain and Foundations',
+        text: 'Open the Map Editor, shape soil layers or carve underground bunkers, and prepare flat or cliffside foundations.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Frame Rooms, Utilities, and Furniture',
+        text: 'Assemble walls, floors, doors, stairs, water basins, power grids, passthrough blocks, and interior furniture.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Check Red Overload Stress Overlays',
+        text: 'Inspect live red stress warnings on upper spans and reinforce support columns if premature sag appears.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Test Collapse Physics and Export',
+        text: 'Run real-time tests with P (Pause) and T (Slow Motion), then export a .wreck map or wrap prefabs into a .wmod mod.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Wreckbox Map Editor & Building Guide — Build & Wreck Online (v2.3)"
+  description="Build custom destructible cities and stress-test structural physics online in the Wreckbox v2.3 Map Editor. Covers terrain excavation, rooms/power grids, red stress overlays, and .wreck exports."
+  lang="en"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <nav aria-label="Breadcrumb" class="font-mono-tech text-xs text-[#a9aaa6] flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-[#ffc21a]">Play Wreckbox</a>
+      <span>/</span>
+      <a href="/guides/weapons-and-bombs/" class="hover:text-[#ffc21a]">Guides</a>
+      <span>/</span>
+      <span class="text-[#ffc21a]">Map Editor &amp; Buildings</span>
+    </nav>
+
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">
+        Engineering &amp; Destruction Sandbox
+      </span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Wreckbox Map Editor &amp; Structural Building Guide
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Want to build a custom city or bridge just to watch it fold under real structural stress? Introduced in v2.0 and expanded in v2.3, Wreckbox&apos;s <strong class="text-[#f3f0e7]">Map Editor</strong> lets you carve terrain, wire power grids, furnish apartments, watch live <strong class="text-[#f3f0e7]">red overload overlays</strong>, and export shareable <code class="text-[#ffc21a]">.wreck</code> or <code class="text-[#ffc21a]">.wmod</code> creations online.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110"
+        >
+          Launch Map Editor in Browser →
+        </a>
+        <a
+          href="/mods/how-to-make-wmod/"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded border border-white/15 bg-[#171a1f] text-[#f3f0e7] font-display font-bold uppercase text-sm hover:border-[#ffc21a]"
+        >
+          Package Builds as .wmod
+        </a>
+      </div>
+    </header>
+
+    <!-- Core Editor Capabilities -->
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        What You Can Build Inside the Map Editor
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#a9aaa6]">
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">1. Terrain Sculpting &amp; Underground Bunkers</h3>
+          <p>Carve pits, sloped hills, riverside ledges, and hollow subterranean bunkers beneath apartments—or undercut soil beneath standing towers to trigger slow foundation tilt.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">2. Multi-Story Rooms, Water &amp; Power Grids</h3>
+          <p>Place preset or custom buildings fitted with interior rooms, doors, staircases, water basins, and connected power networks—plus v2.3 passthrough blocks and interactive furniture citizens actively use.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">3. Live Red Overload Stress Visualization</h3>
+          <p>Toggle structural stress feedback while building: high-tension beams and unsupported upper slabs glow red so you can balance realism versus fragile domino-collapse setups.</p>
+        </div>
+        <div class="panel-deep p-4 rounded">
+          <h3 class="text-[#f3f0e7] font-semibold mb-1">4. Export .wreck Maps or .wmod Packs</h3>
+          <p>Save standalone <code class="text-[#ffc21a]">.wreck</code> arenas for yourself and friends, or bundle your custom buildings directly into a hot-loadable <code class="text-[#ffc21a]">.wmod</code> package.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshot Proof -->
+    <div class="grid md:grid-cols-2 gap-4">
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/tank-structural-damage.jpg"
+          alt="Multi-story apartment overhanging after ground-floor structural columns are removed in Wreckbox"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          Cantilever test in Wreckbox: removing lower supports puts immediate shear stress on overhanging upper floors.
+        </figcaption>
+      </figure>
+      <figure class="panel-card rounded-md overflow-hidden">
+        <img
+          src="/images/screenshots/apartment-demolition.jpg"
+          alt="Brick and concrete high-rise shearing apart with interior rooms exposed in Wreckbox v2.3"
+          class="w-full h-56 object-cover"
+          loading="lazy"
+        />
+        <figcaption class="px-4 py-3 text-xs text-[#9ca3af] border-t border-[#2a2d35]">
+          v2.3 collapse physics: upper masonry sections tilt, spin, and crush lower apartment interiors cleanly.
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Real Material Failure Reference -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        How Materials Fail in Wreckbox v2.3 (Design for Better Collapses)
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Material / Element</th>
+              <th class="py-2 pr-4">Real v2.3 Fracture Behavior</th>
+              <th class="py-2">Builder Tip for Dramatic Wrecking</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Brick Masonry</td>
+              <td class="py-2.5 pr-4">Breaks authentically along mortar joints</td>
+              <td class="py-2.5">Great for tall facades that peel into realistic chunks under blasts</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Wood Framing</td>
+              <td class="py-2.5 pr-4">Splits along the grain and catches sustained fire</td>
+              <td class="py-2.5">Combine with Incendiary bombs for slow progressive burn-downs</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Concrete Slabs &amp; Steel</td>
+              <td class="py-2.5 pr-4">Cantilevered slabs sag and snap; steel bends before tearing</td>
+              <td class="py-2.5">Leave wide spans near red overload stress for slow-motion (<kbd class="kbd-chip">T</kbd>) collapses</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Glass &amp; Multi-Floor Towers</td>
+              <td class="py-2.5 pr-4">Shatters on shockwave; falling tops twist and crush lower stories</td>
+              <td class="py-2.5">Test asymmetry by cutting supports on only one side with Lasers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-[#a9aaa6]">
+        Need explosive combos to stress-test your builds? Check <a href="/guides/weapons-and-bombs/" class="text-[#ffc21a] underline">Weapons &amp; 5 Bomb Types →</a> or pair your custom arenas with <a href="/guides/disasters-and-secrets/" class="text-[#ffc21a] underline">Disasters &amp; Sandbox Modes →</a>.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Map Editor FAQ
+      </h2>
+      <div class="space-y-4">
+        {faqItems.map((item) => (
+          <div class="border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
+            <h3 class="font-semibold text-[#f3f0e7] text-sm mb-1">{item.q}</h3>
+            <p class="text-sm text-[#a9aaa6] leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>

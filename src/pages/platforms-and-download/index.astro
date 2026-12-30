@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HouseAdBanner from '../../components/HouseAdBanner.astro';
+
+const faqItems = [
+  {
+    q: 'Where is the only safe place to download Wreckbox for Windows PC or Android?',
+    a: 'Only download Wreckbox from developer ItsLamba’s official itch.io page (itslamba.itch.io/wreckbox) or the official Google Play release linked by the creator. Avoid random re-upload APK/EXE sites, as ItsLamba prohibits re-hosting the base game files.',
+  },
+  {
+    q: 'Is Wreckbox v2.3 faster on phones now?',
+    a: 'Yes. Wreckbox v2.3 delivered nearly 2x performance optimization on phones—especially when zoomed out over large Megapolis skylines.',
+  },
+  {
+    q: 'Can I play Wreckbox without downloading anything?',
+    a: 'Yes. You can play Wreckbox v2.3 directly inside your desktop or mobile browser using the official itch.io HTML5 embed on our Play Now homepage without installing files.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Wreckbox Platforms & Safe Download Guide (Web vs Windows vs Android)',
+    url: 'https://wreckboxgame.com/platforms-and-download/',
+    description:
+      'Compare Wreckbox v2.3 on Browser (HTML5), Windows PC, and Android: mobile FPS boost, .wmod storage differences, and how to avoid fake third-party APK/EXE mirrors.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Wreckbox Platforms & Official Download Guide — Web, Windows PC & Android"
+  description="Compare Wreckbox v2.3 across Browser HTML5, Windows Desktop, and Android. Includes v2.3 2x mobile optimization details, .wmod storage notes, and official ItsLamba links."
+  lang="en"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+    <nav aria-label="Breadcrumb" class="font-mono-tech text-xs text-[#a9aaa6] flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-[#ffc21a]">Play Wreckbox</a>
+      <span>/</span>
+      <span class="text-[#ffc21a]">Platforms &amp; Official Releases</span>
+    </nav>
+
+    <header class="border-b border-white/10 pb-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#ffc21a]">
+        Platform &amp; Safety Reference
+      </span>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#f3f0e7] mt-1 mb-3">
+        Wreckbox on Web, Windows PC &amp; Android (Official Guide)
+      </h1>
+      <p class="text-[#a9aaa6] leading-relaxed">
+        Wreckbox v2.3 by <strong class="text-[#f3f0e7]">ItsLamba</strong> runs across <strong class="text-[#f3f0e7]">Web browsers (HTML5)</strong>, <strong class="text-[#f3f0e7]">Windows PC</strong>, and <strong class="text-[#f3f0e7]">Android</strong>. Use this guide to pick the right edition and make sure you only get official builds directly from the creator.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#ffc21a] text-[#1c1600] font-display font-bold uppercase text-sm hover:brightness-110"
+        >
+          Play Browser Embed Free →
+        </a>
+        <a
+          href="https://itslamba.itch.io/wreckbox"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded border border-white/15 bg-[#171a1f] text-[#f3f0e7] font-display font-bold uppercase text-sm hover:border-[#ffc21a]"
+        >
+          Official Creator Page (itch.io) ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Comparison Table -->
+    <section class="panel-card rounded-md p-6 border-t-4 border-t-[#ffc21a]">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Web HTML5 vs Windows Desktop vs Android Comparison
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[#ffc21a] font-mono-tech text-xs uppercase">
+              <th class="py-2 pr-4">Platform</th>
+              <th class="py-2 pr-4">Official Source</th>
+              <th class="py-2 pr-4">.wmod Mods</th>
+              <th class="py-2">Key Advantage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-[#a9aaa6]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Browser (HTML5)</td>
+              <td class="py-2.5 pr-4">Official itch.io embed (loaded on /)</td>
+              <td class="py-2.5 pr-4">Supported (session active if sandbox storage restricted)</td>
+              <td class="py-2.5">Zero install (~8.4 MB stream), works on Windows, macOS, Linux, Chromebooks</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Windows PC</td>
+              <td class="py-2.5 pr-4"><a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline">itslamba.itch.io/wreckbox</a></td>
+              <td class="py-2.5 pr-4">Full local file management + Map Editor exports</td>
+              <td class="py-2.5">Offline play &amp; smoother large Megapolis bomb chaining</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold text-[#f3f0e7]">Android</td>
+              <td class="py-2.5 pr-4">Google Play / Official itch.io links</td>
+              <td class="py-2.5 pr-4">Touch UI + v2.3 ~2x phone FPS boost</td>
+              <td class="py-2.5">Built-in English/Russian/Chinese/Vietnamese UI with zoomed-out city speedups</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Safety Warning -->
+    <section class="panel-deep rounded-md p-5 border border-[#ff4b3a]/40 text-sm text-[#a9aaa6]">
+      <strong class="text-[#ff4b3a] uppercase font-mono-tech text-xs block mb-1">
+        Avoid Fake Third-Party Downloads &amp; Clones
+      </strong>
+      ItsLamba explicitly prohibits third-party sites from re-uploading or mirroring the base Wreckbox game binaries. WreckboxGame.com strictly obeys that rule—we never host or repackage executables or APKs. Whenever you want an offline installer, download only from <a href="https://itslamba.itch.io/wreckbox" target="_blank" rel="noopener noreferrer" class="text-[#ffc21a] underline">itslamba.itch.io/wreckbox</a> or verified links listed by the creator there.
+    </section>
+
+    <!-- Related -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-xl font-bold uppercase text-[#f3f0e7] mb-3">
+        Next Steps After Launching
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <a href="/guides/controls-and-english/" class="panel-deep p-4 rounded hover:border-[#ffc21a] border border-white/10 transition-colors">
+          <div class="text-[#ffc21a] font-semibold mb-1">Switch Russian → English</div>
+          <p class="text-[#a9aaa6] text-xs">3-click Settings walkthrough + H/T/P/R/F/~ hotkeys.</p>
+        </a>
+        <a href="/mods/how-to-make-wmod/" class="panel-deep p-4 rounded hover:border-[#ffc21a] border border-white/10 transition-colors">
+          <div class="text-[#ffc21a] font-semibold mb-1">Create .wmod Mods</div>
+          <p class="text-[#a9aaa6] text-xs">Use Map Editor or the official in-game AI mod specification.</p>
+        </a>
+        <a href="/wreck-box-itch-io/" class="panel-deep p-4 rounded hover:border-[#ffc21a] border border-white/10 transition-colors">
+          <div class="text-[#ffc21a] font-semibold mb-1">itch.io Browser Hub</div>
+          <p class="text-[#a9aaa6] text-xs">Direct browser embed stage for Wreck Box itch.io searches.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="panel-card rounded-md p-6">
+      <h2 class="font-display text-2xl font-bold uppercase text-[#f3f0e7] mb-4">
+        Platforms &amp; Download FAQ
+      </h2>
+      <div class="space-y-4">
+        {faqItems.map((item) => (
+          <div class="border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
+            <h3 class="font-semibold text-[#f3f0e7] text-sm mb-1">{item.q}</h3>
+            <p class="text-sm text-[#a9aaa6] leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <HouseAdBanner />
+  </div>
+</BaseLayout>
